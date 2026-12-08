@@ -1,0 +1,25 @@
+{
+  "name": "Kalkulator NCD PKD Bagan Datuk",
+  "short_name": "NCD PKD BD",
+  "description": "7 Modul Saringan & Risiko Klinikal KKM (BMI Asia, Framingham CVD, FIB-4, APRI, Fagerstrom, Standard Drink & AUDIT-10)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

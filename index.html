@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator NCD PKD Bagan Datuk</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-bg: #f0fdfa;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --warn-border: #fde047;
+
+      --orange-bg: #ffedd5;
+      --orange-text: #9a3412;
+      --orange-border: #fdba74;
+
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --info-border: #7dd3fc;
+
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    /* Top Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Language Switcher Pill in Header */
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 2px;
+      margin-right: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+    .btn-white:hover {
+      background: var(--primary-bg);
+    }
+
+    .btn-outline-white {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Shared Patient Profile Card */
+    .shared-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .shared-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .shared-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shared-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .shared-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    /* Quick Live Score Strip */
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mini-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .mini-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .mini-chip-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .mini-chip-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .mini-chip-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Module Grid / Cards */
+    .modules-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .calc-card.hidden {
+      display: none;
+    }
+
+    .card-header {
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title-group h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .guideline-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-bg);
+      border: 1px solid #99f6e4;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unit-hint {
+      font-weight: 400;
+      font-size: 0.74rem;
+      color: #64748b;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    /* Segmented Toggle */
+    .seg-group {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Result Box */
+    .result-box {
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+    }
+
+    .result-box.tone-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .result-box.tone-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .result-box.tone-orange {
+      background: var(--orange-bg);
+      border-color: var(--orange-border);
+      color: var(--orange-text);
+    }
+    .result-box.tone-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .result-box.tone-info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .res-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+
+    .res-score {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 4px 0;
+    }
+
+    .res-category {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .res-details {
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .res-details ul {
+      margin: 4px 0 0 0;
+      padding-left: 18px;
+    }
+
+    .res-details li {
+      margin-bottom: 4px;
+    }
+
+    /* Reference Mini Table */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 12px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      color: var(--text);
+    }
+
+    .ref-table th, .ref-table td {
+      padding: 6px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .ref-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Checkboxes */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Questionnaires (Fagerstrom & AUDIT-10) */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-item {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fcfcfd;
+    }
+
+    .q-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .q-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-opt {
+      flex: 1 1 160px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .q-opt:hover {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+
+    .q-opt input[type="radio"] {
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    .q-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .score-pill {
+      margin-left: auto;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .q-opt.selected .score-pill {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Drink Presets */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .preset-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .preset-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 2px 4px;
+      border: 1px solid var(--border-light);
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 5px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .qty-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .qty-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* Clinical Notes Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .modal-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .modal-box h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .modal-textarea {
+      width: 100%;
+      min-height: 175px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin: 10px 0 14px 0;
+      resize: vertical;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .inline-presets {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 4px;
+    }
+    .chip-mini {
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip-mini:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .formula-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .footer-note {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media print {
+      .app-header, .nav-tabs, .header-actions, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .calc-card.hidden {
+        display: block !important;
+      }
+      .calc-card, .shared-panel {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="NCD PKD BD" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title" id="app_title">Kalkulator NCD PKD Bagan Datuk</h1>
+        <p class="brand-subtitle" data-i18n="app_subtitle">7 Modul Saringan &amp; Risiko (CPG KKM: BMI Asia, Framingham CVD, FIB-4, APRI, Fagerström, Standard Drink &amp; AUDIT-10)</p>
+      </div>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" id="btn_lang_ms" onclick="setLanguage('ms')">BM</button>
+          <button type="button" class="lang-btn" id="btn_lang_en" onclick="setLanguage('en')">English</button>
+        </div>
+        <button type="button" class="btn btn-white" onclick="openSummaryModal()" data-i18n="btn_copy_emr">Salin Nota EMR / TPC</button>
+        <button type="button" class="btn btn-outline-white" id="btnInstallPwa" style="display:none;" onclick="installPwaApp()" data-i18n="btn_install_app">Pasang App</button>
+        <button type="button" class="btn btn-outline-white" onclick="shareWebLink()" data-i18n="btn_share_link">Kongsi Link</button>
+        <button type="button" class="btn btn-outline-white" onclick="window.print()" data-i18n="btn_print">Cetak / PDF</button>
+        <button type="button" class="btn btn-outline-white" onclick="resetAllPatientData()" data-i18n="btn_reset_all">Pesakit Baru (Reset)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SHARED PATIENT INPUT BAR -->
+    <section class="shared-panel" aria-label="Maklumat Asas Pesakit">
+      <div class="shared-header">
+        <h2 class="shared-title" data-i18n="shared_title">Maklumat Asas &amp; Darah Dikongsi (Auto-Isi Merentas Kalkulator)</h2>
+        <span class="shared-hint" data-i18n="shared_hint">Isi sekali di sini — BMI, Framingham, FIB-4 &amp; APRI dikira serentak</span>
+      </div>
+
+      <div class="shared-grid">
+        <div class="field">
+          <label for="sh_age"><span data-i18n="lbl_age">Umur</span> <span class="unit-hint" data-i18n="unit_years">(tahun)</span></label>
+          <input type="number" id="sh_age" min="1" max="120" step="1" placeholder="cth: 52" data-i18n-ph="ph_age" oninput="syncSharedInputs()" />
+        </div>
+
+        <div class="field">
+          <label data-i18n="lbl_sex">Jantina</label>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" id="sex_m" onclick="setSex('M')" data-i18n="sex_male">Lelaki</button>
+            <button type="button" class="seg-btn" id="sex_f" onclick="setSex('F')" data-i18n="sex_female">Perempuan</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sh_weight"><span data-i18n="lbl_weight">Berat</span> <span class="unit-hint">(kg)</span></label>
+          <input type="number" id="sh_weight" min="1" max="400" step="0.1" placeholder="cth: 74.5" data-i18n-ph="ph_weight" oninput="syncSharedInputs()" />
+        </div>
+
+        <div class="field">
+          <label for="sh_height"><span data-i18n="lbl_height">Tinggi</span> <span class="unit-hint">(cm)</span></label>
+          <input type="number" id="sh_height" min="30" max="250" step="0.1" placeholder="cth: 165" data-i18n-ph="ph_height" oninput="syncSharedInputs()" />
+        </div>
+
+        <div class="field">
+          <label for="sh_ast">AST <span class="unit-hint">(U/L)</span></label>
+          <input type="number" id="sh_ast" min="1" max="5000" step="1" placeholder="cth: 48" data-i18n-ph="ph_ast" oninput="syncSharedInputs()" />
+        </div>
+
+        <div class="field">
+          <label for="sh_alt">ALT <span class="unit-hint">(U/L)</span></label>
+          <input type="number" id="sh_alt" min="1" max="5000" step="1" placeholder="cth: 56" data-i18n-ph="ph_alt" oninput="syncSharedInputs()" />
+        </div>
+
+        <div class="field">
+          <label for="sh_plt">Platelet <span class="unit-hint">(&times;10⁹/L)</span></label>
+          <input type="number" id="sh_plt" min="1" max="2000" step="1" placeholder="cth: 210" data-i18n-ph="ph_plt" oninput="syncSharedInputs()" />
+        </div>
+
+        <div class="field">
+          <label for="sh_uln">
+            AST ULN
+            <span class="inline-presets no-print">
+              <button type="button" class="chip-mini" onclick="setUln(34)">34</button>
+              <button type="button" class="chip-mini" onclick="setUln(35)">35</button>
+              <button type="button" class="chip-mini" onclick="setUln(40)">40</button>
+            </span>
+          </label>
+          <input type="number" id="sh_uln" min="10" max="200" step="1" value="40" oninput="saveAndSyncUln()" />
+        </div>
+      </div>
+
+      <!-- Quick Live Summary Strip -->
+      <div class="score-strip">
+        <div class="mini-chip" onclick="switchTab('bmi')">
+          <div class="mini-chip-label" data-i18n="strip_lbl_bmi">1. BMI (Asia)</div>
+          <div class="mini-chip-val" id="strip_bmi">—</div>
+          <div class="mini-chip-sub" id="strip_bmi_sub">Isi berat &amp; tinggi</div>
+        </div>
+        <div class="mini-chip" onclick="switchTab('frs')">
+          <div class="mini-chip-label">2. Framingham</div>
+          <div class="mini-chip-val" id="strip_frs">—</div>
+          <div class="mini-chip-sub" id="strip_frs_sub">Risiko CVD 10-Thn</div>
+        </div>
+        <div class="mini-chip" onclick="switchTab('fib4')">
+          <div class="mini-chip-label" data-i18n="strip_lbl_fib4">3. FIB-4 (Hati)</div>
+          <div class="mini-chip-val" id="strip_fib4">—</div>
+          <div class="mini-chip-sub" id="strip_fib4_sub">Umur, AST, ALT, Plt</div>
+        </div>
+        <div class="mini-chip" onclick="switchTab('apri')">
+          <div class="mini-chip-label">4. APRI Score</div>
+          <div class="mini-chip-val" id="strip_apri">—</div>
+          <div class="mini-chip-sub" id="strip_apri_sub">AST, ULN &amp; Plt</div>
+        </div>
+        <div class="mini-chip" onclick="switchTab('ftnd')">
+          <div class="mini-chip-label">5. Fagerström</div>
+          <div class="mini-chip-val" id="strip_ftnd">Belum isi</div>
+          <div class="mini-chip-sub" id="strip_ftnd_sub">Saringan KBM (0–10)</div>
+        </div>
+        <div class="mini-chip" onclick="switchTab('drink')">
+          <div class="mini-chip-label">6. Std Drink</div>
+          <div class="mini-chip-val" id="strip_drink">0.0 SD</div>
+          <div class="mini-chip-sub" id="strip_drink_sub">1 SD = 10g alkohol</div>
+        </div>
+        <div class="mini-chip" onclick="switchTab('audit')">
+          <div class="mini-chip-label">7. AUDIT-10</div>
+          <div class="mini-chip-val" id="strip_audit">Belum isi</div>
+          <div class="mini-chip-sub" id="strip_audit_sub">Zon Alkohol KKM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABS NAVIGATION -->
+    <nav class="nav-tabs" aria-label="Navigasi Kalkulator">
+      <button type="button" class="tab-btn active" data-tab="all" onclick="switchTab('all')" data-i18n="tab_all">Paparan Semua (7)</button>
+      <button type="button" class="tab-btn" data-tab="bmi" onclick="switchTab('bmi')">1. BMI</button>
+      <button type="button" class="tab-btn" data-tab="frs" onclick="switchTab('frs')">2. Framingham</button>
+      <button type="button" class="tab-btn" data-tab="fib4" onclick="switchTab('fib4')">3. FIB-4 (Fatty Liver)</button>
+      <button type="button" class="tab-btn" data-tab="apri" onclick="switchTab('apri')">4. APRI</button>
+      <button type="button" class="tab-btn" data-tab="ftnd" onclick="switchTab('ftnd')">5. Fagerström</button>
+      <button type="button" class="tab-btn" data-tab="drink" onclick="switchTab('drink')">6. Standard Drink</button>
+      <button type="button" class="tab-btn" data-tab="audit" onclick="switchTab('audit')">7. AUDIT-10</button>
+    </nav>
+
+    <div class="modules-wrapper">
+
+      <!-- ===================================================== -->
+      <!-- 1. BMI CALCULATOR (CPG OBESITI MALAYSIA / ASIA)       -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_bmi" data-module="bmi">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">1</span> <span data-i18n="bmi_title">Indeks Jisim Tubuh (BMI) &amp; Sasaran Berat</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="bmi_tag">CPG Obesiti Malaysia (Cut-off Asia-Pasifik)</span>
+        </div>
+        <div class="card-body two-col">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bmi_weight"><span data-i18n="bmi_lbl_weight">Berat Badan</span> <span class="unit-hint">(kg)</span></label>
+                <input type="number" id="bmi_weight" min="1" max="400" step="0.1" placeholder="cth: 74.5" data-i18n-ph="ph_weight" oninput="mirrorToShared('weight', this.value)" />
+              </div>
+              <div class="field">
+                <label for="bmi_height"><span data-i18n="lbl_height">Tinggi</span> <span class="unit-hint">(cm)</span></label>
+                <input type="number" id="bmi_height" min="30" max="250" step="0.1" placeholder="cth: 165" data-i18n-ph="ph_height" oninput="mirrorToShared('height', this.value)" />
+              </div>
+              <div class="field">
+                <label for="bmi_waist"><span data-i18n="bmi_lbl_waist">Ukur Lilit Pinggang</span> <span class="unit-hint" data-i18n="unit_cm_opt">(cm, pilihan)</span></label>
+                <input type="number" id="bmi_waist" min="30" max="250" step="0.5" placeholder="L <90 / P <80" data-i18n-ph="ph_waist" oninput="calcBMI()" />
+              </div>
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th data-i18n="bmi_th_cat">Kategori CPG Malaysia (Asia)</th>
+                  <th data-i18n="bmi_th_range">Julat BMI (kg/m²)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-i18n="bmi_row_uw">Kurang Berat Badan (Underweight)</td><td>&lt; 18.5</td></tr>
+                <tr><td data-i18n="bmi_row_norm">Normal</td><td>18.5 – 22.9</td></tr>
+                <tr><td data-i18n="bmi_row_pre">Pre-Obes (Overweight)</td><td>23.0 – 27.4</td></tr>
+                <tr><td data-i18n="bmi_row_ob1">Obes Kelas I</td><td>27.5 – 34.9</td></tr>
+                <tr><td data-i18n="bmi_row_ob2">Obes Kelas II</td><td>35.0 – 39.9</td></tr>
+                <tr><td data-i18n="bmi_row_ob3">Obes Kelas III</td><td>&ge; 40.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="result-box" id="res_bmi_box">
+            <div class="res-label" data-i18n="bmi_res_lbl">Keputusan BMI</div>
+            <div class="res-score" id="res_bmi_val">—</div>
+            <div class="res-category" id="res_bmi_cat">Masukkan berat &amp; tinggi</div>
+            <div class="res-details" id="res_bmi_details"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 2. FRAMINGHAM GENERAL CVD RISK SCORE (CPG 2023)       -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_frs" data-module="frs">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">2</span> <span data-i18n="frs_title">Framingham General CVD Risk Score (10-Tahun)</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="frs_tag">CPG Dislipidemia Malaysia Edisi Ke-6 (2023)</span>
+        </div>
+        <div class="card-body two-col">
+          <div>
+            <div class="field" style="margin-bottom: 12px;">
+              <label data-i18n="frs_lbl_mode">Mod Pengiraan Framingham (D'Agostino 2008)</label>
+              <div class="seg-group">
+                <button type="button" class="seg-btn active" id="frs_mode_lipid" onclick="setFrsMode('lipid')" data-i18n="frs_btn_lipid">Mod Profil Lipid (mmol/L)</button>
+                <button type="button" class="seg-btn" id="frs_mode_bmi" onclick="setFrsMode('bmi')" data-i18n="frs_btn_bmi">Mod Pejabat (Guna BMI Tanpa Lipid)</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="frs_sbp"><span data-i18n="frs_lbl_sbp">Tekanan Darah Sistolik (SBP)</span> <span class="unit-hint">(mmHg)</span></label>
+                <input type="number" id="frs_sbp" min="70" max="260" step="1" placeholder="cth: 138" data-i18n-ph="ph_sbp" oninput="calcFRS()" />
+              </div>
+
+              <div class="field">
+                <label data-i18n="frs_lbl_bptx">Rawatan Ubat Darah Tinggi?</label>
+                <div class="seg-group">
+                  <button type="button" class="seg-btn active" id="frs_bp_no" onclick="setFrsToggle('bpTx', false)" data-i18n="opt_no">Tidak</button>
+                  <button type="button" class="seg-btn" id="frs_bp_yes" onclick="setFrsToggle('bpTx', true)" data-i18n="opt_yes">Ya</button>
+                </div>
+              </div>
+
+              <div class="field" id="frs_tc_wrap">
+                <label for="frs_tc"><span data-i18n="frs_lbl_tc">Jumlah Kolesterol (TC)</span> <span class="unit-hint">(mmol/L)</span></label>
+                <input type="number" id="frs_tc" min="1.5" max="20" step="0.01" placeholder="cth: 5.6" data-i18n-ph="ph_tc" oninput="calcFRS()" />
+              </div>
+
+              <div class="field" id="frs_hdl_wrap">
+                <label for="frs_hdl"><span data-i18n="frs_lbl_hdl">Kolesterol HDL</span> <span class="unit-hint">(mmol/L)</span></label>
+                <input type="number" id="frs_hdl" min="0.3" max="5" step="0.01" placeholder="cth: 1.2" data-i18n-ph="ph_hdl" oninput="calcFRS()" />
+              </div>
+
+              <div class="field">
+                <label for="frs_ldl"><span data-i18n="frs_lbl_ldl">LDL-C Semasa</span> <span class="unit-hint" data-i18n="unit_ldl_opt">(mmol/L, semak sasaran)</span></label>
+                <input type="number" id="frs_ldl" min="0.3" max="15" step="0.01" placeholder="Pilihan, cth: 3.4" data-i18n-ph="ph_ldl" oninput="calcFRS()" />
+              </div>
+
+              <div class="field">
+                <label data-i18n="frs_lbl_smk">Merokok Semasa?</label>
+                <div class="seg-group">
+                  <button type="button" class="seg-btn active" id="frs_smk_no" onclick="setFrsToggle('smoker', false)" data-i18n="opt_no">Tidak</button>
+                  <button type="button" class="seg-btn" id="frs_smk_yes" onclick="setFrsToggle('smoker', true)" data-i18n="opt_yes">Ya</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label data-i18n="frs_lbl_dm">Diabetes Mellitus?</label>
+                <div class="seg-group">
+                  <button type="button" class="seg-btn active" id="frs_dm_no" onclick="setFrsToggle('dm', false)" data-i18n="opt_no">Tidak</button>
+                  <button type="button" class="seg-btn" id="frs_dm_yes" onclick="setFrsToggle('dm', true)" data-i18n="opt_yes">Ya</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="check-list">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--primary-dark);" data-i18n="frs_ov_header">
+                Override Risiko Klinikal Automatik (CPG Dislipidemia 2023 — Jika berkaitan):
+              </div>
+              <label class="check-item">
+                <input type="checkbox" id="frs_ov_vhr" onchange="calcFRS()" />
+                <span data-i18n-html="frs_ov_vhr_html"><strong>Risiko Sangat Tinggi:</strong> Penyakit CVD sedia ada (IHD/ACS, Strok/TIA, PAD), DM dengan kerosakan organ sasaran (proteinuria/retinopati) atau &ge;3 faktor risiko utama, atau CKD teruk (eGFR &lt;30).</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="frs_ov_hr" onchange="calcFRS()" />
+                <span data-i18n-html="frs_ov_hr_html"><strong>Risiko Tinggi Klinikal:</strong> DM tanpa kerosakan organ sasaran (&ge;10 tahun / faktor risiko tambahan), CKD sederhana (eGFR 30–59), atau faktor tunggal tinggi (LDL-C &gt;4.9 mmol/L / BP &ge;180/110).</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="result-box" id="res_frs_box">
+              <div class="res-label" data-i18n="frs_res_lbl">Risiko CVD 10-Tahun &amp; Sasaran Rawatan</div>
+              <div class="res-score" id="res_frs_val">—</div>
+              <div class="res-category" id="res_frs_cat"></div>
+              <div class="res-details" id="res_frs_details"></div>
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th data-i18n="frs_th_cat">Kategori Risiko (CPG 2023)</th>
+                  <th data-i18n="frs_th_score">FRS 10-Thn</th>
+                  <th data-i18n="frs_th_ldl">Sasaran LDL-C</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-i18n="frs_row_vh">Sangat Tinggi (Very High)</td><td>ASCVD / DM+TOD / CKD&lt;30</td><td><strong>&le; 1.4 mmol/L</strong> (&amp; &darr;&ge;50%)</td></tr>
+                <tr><td data-i18n="frs_row_h">Tinggi (High)</td><td data-i18n="frs_row_h_cond">&gt; 20% (atau DM / CKD 3)</td><td><strong>&le; 1.8 mmol/L</strong> (&amp; &darr;&ge;50%)*</td></tr>
+                <tr><td data-i18n="frs_row_m">Sederhana (Intermediate)</td><td>10% – 20%</td><td data-i18n-html="frs_row_m_ldl"><strong>&lt; 2.6 mmol/L</strong> (&lt;3.0 rendah-sed)</td></tr>
+                <tr><td data-i18n="frs_row_l">Rendah (Low)</td><td>&lt; 10%</td><td><strong>&lt; 3.0 mmol/L</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="formula-note" data-i18n="frs_footnote">*Nota: CPG Edisi Ke-6 (2023) menetapkan sasaran LDL-C ≤1.4 mmol/L (Sangat Tinggi) dan ≤1.8 mmol/L (Tinggi; berbanding ≤2.6 mmol/L dalam Edisi Ke-5).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 3. FATTY LIVER SCORE - FIB-4 INDEX                    -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_fib4" data-module="fib4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">3</span> <span data-i18n="fib4_title">Fatty Liver Fibrosis Score (Indeks FIB-4)</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="fib4_tag">Konsensus MAFLD Malaysia — Saringan Penjagaan Primer</span>
+        </div>
+        <div class="card-body two-col">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fib4_age"><span data-i18n="lbl_age">Umur</span> <span class="unit-hint" data-i18n="unit_years">(tahun)</span></label>
+                <input type="number" id="fib4_age" min="1" max="120" step="1" placeholder="cth: 52" data-i18n-ph="ph_age" oninput="mirrorToShared('age', this.value)" />
+              </div>
+              <div class="field">
+                <label for="fib4_ast">AST <span class="unit-hint">(U/L)</span></label>
+                <input type="number" id="fib4_ast" min="1" max="5000" step="1" placeholder="cth: 48" data-i18n-ph="ph_ast" oninput="mirrorToShared('ast', this.value)" />
+              </div>
+              <div class="field">
+                <label for="fib4_alt">ALT <span class="unit-hint">(U/L)</span></label>
+                <input type="number" id="fib4_alt" min="1" max="5000" step="1" placeholder="cth: 56" data-i18n-ph="ph_alt" oninput="mirrorToShared('alt', this.value)" />
+              </div>
+              <div class="field">
+                <label for="fib4_plt">Platelet <span class="unit-hint">(&times;10⁹/L)</span></label>
+                <input type="number" id="fib4_plt" min="1" max="2000" step="1" placeholder="cth: 210" data-i18n-ph="ph_plt" oninput="mirrorToShared('plt', this.value)" />
+              </div>
+            </div>
+
+            <div class="formula-note" data-i18n-html="fib4_formula">
+              <strong>Formula:</strong> FIB-4 = (Umur &times; AST) &divide; (Platelet &times; &radic;ALT)
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th data-i18n="fib4_th_range">Julat Skor FIB-4</th>
+                  <th data-i18n="fib4_th_interp">Interpretasi MAFLD / NAFLD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-i18n-html="fib4_r1_c1">&lt; 1.30 <em>(&lt; 2.00 jika umur &ge; 65)</em></td><td data-i18n="fib4_r1_c2">Risiko Rendah Fibrosis Lanjut (Urus di klinik primer)</td></tr>
+                <tr><td data-i18n-html="fib4_r2_c1">1.30 – 2.67 <em>(2.00 – 2.67 jika &ge; 65)</em></td><td data-i18n="fib4_r2_c2">Risiko Sederhana / Indeterminate (Pertimbang FibroScan)</td></tr>
+                <tr><td>&gt; 2.67</td><td data-i18n="fib4_r3_c2">Risiko Tinggi Fibrosis Lanjut F3–F4 (Rujuk Pakar)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="result-box" id="res_fib4_box">
+            <div class="res-label" data-i18n="fib4_res_lbl">Keputusan FIB-4</div>
+            <div class="res-score" id="res_fib4_val">—</div>
+            <div class="res-category" id="res_fib4_cat"></div>
+            <div class="res-details" id="res_fib4_details"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 4. APRI SCORE                                         -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_apri" data-module="apri">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">4</span> <span data-i18n="apri_title">Skor APRI (AST to Platelet Ratio Index)</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="apri_tag">Saringan Fibrosis &amp; Sirosis Hati (AST ULN Boleh Ubah)</span>
+        </div>
+        <div class="card-body two-col">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="apri_ast"><span data-i18n="apri_lbl_ast">AST Pesakit</span> <span class="unit-hint">(U/L)</span></label>
+                <input type="number" id="apri_ast" min="1" max="5000" step="1" placeholder="cth: 48" data-i18n-ph="ph_ast" oninput="mirrorToShared('ast', this.value)" />
+              </div>
+              <div class="field">
+                <label for="apri_uln"><span data-i18n="apri_lbl_uln">AST Had Atas Normal (ULN)</span> <span class="unit-hint">(U/L)</span></label>
+                <input type="number" id="apri_uln" min="10" max="200" step="1" value="40" oninput="mirrorToShared('uln', this.value)" />
+              </div>
+              <div class="field">
+                <label for="apri_plt">Platelet <span class="unit-hint">(&times;10⁹/L)</span></label>
+                <input type="number" id="apri_plt" min="1" max="2000" step="1" placeholder="cth: 210" data-i18n-ph="ph_plt" oninput="mirrorToShared('plt', this.value)" />
+              </div>
+            </div>
+
+            <div class="formula-note" data-i18n-html="apri_formula">
+              <strong>Formula:</strong> APRI = [ (AST &divide; AST ULN) &divide; Platelet ] &times; 100. Nilai AST ULN disimpan automatik mengikut tetapan makmal klinik anda (default: 40 U/L).
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th data-i18n="apri_th_score">Skor APRI</th>
+                  <th data-i18n="apri_th_interp">Interpretasi Klinikal (Fibrosis / Sirosis)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>&lt; 0.50</td><td data-i18n="apri_r1">Kemungkinan rendah fibrosis signifikan</td></tr>
+                <tr><td>0.50 – 0.99</td><td data-i18n="apri_r2">Indeterminate / Sederhana (Pantau atau elastografi)</td></tr>
+                <tr><td>1.00 – 1.49</td><td data-i18n="apri_r3">Meningkat (Melepasi ambang saringan awal sirosis ≥1.0)</td></tr>
+                <tr><td>1.50 – 1.99</td><td data-i18n="apri_r4">Kemungkinan tinggi fibrosis signifikan (&gt;1.5)</td></tr>
+                <tr><td>&ge; 2.00</td><td data-i18n="apri_r5">Risiko tinggi sirosis hati (Spesifisiti tinggi — rujuk lanjut)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="result-box" id="res_apri_box">
+            <div class="res-label" data-i18n="apri_res_lbl">Keputusan APRI</div>
+            <div class="res-score" id="res_apri_val">—</div>
+            <div class="res-category" id="res_apri_cat"></div>
+            <div class="res-details" id="res_apri_details"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 5. UJIAN FAGERSTROM (FTND - KBM KKM)                  -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_ftnd" data-module="ftnd">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">5</span> <span data-i18n="ftnd_title">Ujian Kebergantungan Nikotin Fagerström (FTND)</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="ftnd_tag">Garis Panduan Klinik Berhenti Merokok (KBM) KKM</span>
+        </div>
+        <div class="card-body two-col">
+          <div class="q-list" id="ftnd_questions">
+            <!-- Populated by JS -->
+          </div>
+
+          <div>
+            <div class="result-box" id="res_ftnd_box">
+              <div class="res-label" data-i18n="ftnd_res_lbl">Skor Fagerström (0 – 10)</div>
+              <div class="res-score" id="res_ftnd_val"></div>
+              <div class="res-category" id="res_ftnd_cat"></div>
+              <div class="res-details" id="res_ftnd_details"></div>
+            </div>
+
+            <div style="margin-top:10px; display:flex; gap:8px;" class="no-print">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearFtnd()" data-i18n="ftnd_btn_clear">Kosongkan Borang Fagerström</button>
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th data-i18n="ftnd_th_score">Skor</th>
+                  <th data-i18n="ftnd_th_level">Tahap Ketagihan (FTND / Borang KBM)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0 – 2</td><td data-i18n-html="ftnd_r1">Sangat Rendah <em>(KBM: Rendah 0–3)</em></td></tr>
+                <tr><td>3 – 4</td><td data-i18n-html="ftnd_r2">Rendah <em>(3=Rendah, 4=Sederhana KBM)</em></td></tr>
+                <tr><td>5</td><td data-i18n-html="ftnd_r3">Sederhana <em>(KBM: Sederhana 4–5)</em></td></tr>
+                <tr><td>6 – 7</td><td data-i18n-html="ftnd_r4">Tinggi <em>(KBM: Tinggi 6–10)</em></td></tr>
+                <tr><td>8 – 10</td><td data-i18n-html="ftnd_r5">Sangat Tinggi <em>(KBM: Tinggi 6–10)</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 6. PENGIRAAN STANDARD DRINK ALKOHOL                   -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_drink" data-module="drink">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">6</span> <span data-i18n="drink_title">Pengiraan Standard Drink Alkohol</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="drink_tag">Piawaian Malaysia: 1 Standard Drink = 10g Alkohol Tulen</span>
+        </div>
+        <div class="card-body two-col">
+          <div>
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px; color:var(--primary-dark);" data-i18n="drink_sec_a">
+              A. Klik Preset Minuman Biasa (Boleh gabung beberapa jenis minuman):
+            </div>
+            <div class="preset-grid" id="drink_presets">
+              <!-- Populated by JS -->
+            </div>
+
+            <div style="font-size:0.84rem; font-weight:700; margin:14px 0 8px 0; color:var(--primary-dark);" data-i18n="drink_sec_b">
+              B. Tambahan Minuman Custom (cth: Tuak / Langkau / Botol Khusus):
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cust_vol"><span data-i18n="drink_lbl_vol">Isipadu 1 Bekas</span> <span class="unit-hint">(ml)</span></label>
+                <input type="number" id="cust_vol" min="1" max="5000" step="1" placeholder="cth: 330" data-i18n-ph="ph_vol" oninput="calcDrinks()" />
+              </div>
+              <div class="field">
+                <label for="cust_abv"><span data-i18n="drink_lbl_abv">Kandungan Alkohol</span> <span class="unit-hint">(% ABV)</span></label>
+                <input type="number" id="cust_abv" min="0.1" max="100" step="0.1" placeholder="cth: 5.0" data-i18n-ph="ph_abv" oninput="calcDrinks()" />
+              </div>
+              <div class="field">
+                <label for="cust_qty" data-i18n="drink_lbl_qty">Bilangan Diminum</label>
+                <input type="number" id="cust_qty" min="0" max="100" step="0.5" value="1" oninput="calcDrinks()" />
+              </div>
+            </div>
+
+            <div class="formula-note" data-i18n-html="drink_formula">
+              <strong>Formula:</strong> Alkohol Tulen (g) = Isipadu (ml) &times; (ABV% &divide; 100) &times; 0.789 &nbsp;|&nbsp; <strong>Standard Drink</strong> = Gram Alkohol &divide; 10
+            </div>
+          </div>
+
+          <div>
+            <div class="result-box tone-info" id="res_drink_box">
+              <div class="res-label" data-i18n="drink_res_lbl">Jumlah Pengambilan (Satu Sesi / Hari)</div>
+              <div class="res-score" id="res_drink_val">0.0 Standard Drink</div>
+              <div class="res-category" id="res_drink_grams"></div>
+              <div class="res-details" id="res_drink_details"></div>
+            </div>
+
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+              <button type="button" class="btn btn-primary btn-sm" onclick="applyStdDrinkToAudit()" data-i18n="drink_btn_apply">Masukkan ke Soalan 2 AUDIT-10 &rarr;</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetDrinks()" data-i18n="drink_btn_reset">Kosongkan Kiraan Minuman</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 7. BORANG SARINGAN AUDIT-10 (ZON KKM MALAYSIA)        -->
+      <!-- ===================================================== -->
+      <section class="calc-card" id="card_audit" data-module="audit">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2><span class="badge-num">7</span> <span data-i18n="audit_title">Saringan Alkohol AUDIT-10</span></h2>
+          </div>
+          <span class="guideline-tag" data-i18n="audit_tag">Pelaporan Zon AUDIT-10 KKM Malaysia</span>
+        </div>
+        <div class="card-body two-col">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;" class="no-print">
+              <span style="font-size:0.8rem; color:var(--text-muted);" data-i18n="audit_lbl_scale">Skala rujukan zon:</span>
+              <div class="seg-group" style="max-width:340px;">
+                <button type="button" class="seg-btn active" id="audit_scale_kkm" onclick="setAuditScale('KKM')" data-i18n="audit_btn_kkm">Zon KKM (8–12 / 13–19)</button>
+                <button type="button" class="seg-btn" id="audit_scale_who" onclick="setAuditScale('WHO')" data-i18n="audit_btn_who">Zon WHO (8–15 / 16–19)</button>
+              </div>
+            </div>
+
+            <div class="q-list" id="audit_questions">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div>
+            <div class="result-box" id="res_audit_box" style="position: sticky; top: 16px;">
+              <div class="res-label" id="res_audit_scale_lbl"></div>
+              <div class="res-score" id="res_audit_val"></div>
+              <div class="res-category" id="res_audit_cat"></div>
+              <div class="res-details" id="res_audit_details"></div>
+
+              <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+                <button type="button" class="btn btn-primary btn-sm" onclick="quickNonDrinkerAudit()" data-i18n="audit_btn_nondrinker">Pesakit Tidak Minum (Set Skor 0)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearAudit()" data-i18n="audit_btn_clear">Kosongkan AUDIT-10</button>
+              </div>
+            </div>
+
+            <table class="ref-table" style="margin-top:14px;">
+              <thead>
+                <tr>
+                  <th data-i18n="audit_th_zone">Zon</th>
+                  <th id="th_audit_range">Skor KKM</th>
+                  <th data-i18n="audit_th_action">Tahap Risiko &amp; Tindakan KKM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong data-i18n="zone_1">Zon 1</strong></td><td>0 – 7</td><td data-i18n="audit_r1">Risiko Rendah → Pendidikan Kesihatan Alkohol</td></tr>
+                <tr><td><strong data-i18n="zone_2">Zon 2</strong></td><td id="td_z2_range">8 – 12</td><td data-i18n="audit_r2">Berisiko (Hazardous) → Nasihat Ringkas (Simple Advice)</td></tr>
+                <tr><td><strong data-i18n="zone_3">Zon 3</strong></td><td id="td_z3_range">13 – 19</td><td data-i18n="audit_r3">Memudaratkan (Harmful) → Intervensi Ringkas &amp; Susulan</td></tr>
+                <tr><td><strong data-i18n="zone_4">Zon 4</strong></td><td>20 – 40</td><td data-i18n="audit_r4">Kemungkinan Kebergantungan → Rujuk Pegawai Perubatan / Pakar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer-note" data-i18n="footer_text">
+    Kalkulator NCD PKD Bagan Datuk — Alat bantu keputusan klinikal untuk kegunaan anggota kesihatan. Semua pengiraan diproses 100% secara setempat di pelayar peranti anda (tiada data pesakit dihantar ke pelayan luar). Sila rujuk CPG KKM terkini dan pertimbangan klinikal pegawai perubatan.
+  </footer>
+
+  <!-- MODAL NOTA KLINIKAL EMR -->
+  <div class="modal-backdrop" id="summaryModal" onclick="if(event.target===this) closeSummaryModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 data-i18n="modal_title">Ringkasan Nota Klinikal (EMR / TPC-OHCIS)</h3>
+        <div class="seg-group" style="width: 150px;">
+          <button type="button" class="seg-btn active" id="modal_lang_ms" onclick="setLanguage('ms')">BM</button>
+          <button type="button" class="seg-btn" id="modal_lang_en" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+      <p style="margin:0; font-size:0.82rem; color:var(--text-muted);" data-i18n="modal_desc">Hanya kalkulator yang mempunyai input lengkap dimasukkan secara automatik. Anda boleh sunting teks sebelum menyalin:</p>
+      <textarea id="emrText" class="modal-textarea"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-secondary" onclick="closeSummaryModal()" data-i18n="btn_close">Tutup</button>
+        <button type="button" class="btn btn-primary" onclick="copyEmrText()" data-i18n="btn_copy_clip">Salin ke Papan Klip</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Disalin!</div>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      lang: 'ms', // 'ms' (Bahasa Melayu) or 'en' (English)
+      sex: 'M',
+      frsMode: 'lipid',
+      bpTx: false,
+      smoker: false,
+      dm: false,
+      auditScale: 'KKM', // 'KKM' (8-12, 13-19) or 'WHO' (8-15, 16-19)
+      ftndAnswers: [null, null, null, null, null, null],
+      auditAnswers: [null, null, null, null, null, null, null, null, null, null],
+      drinkCounts: {},
+      summaryResults: {},
+      currentTotalSD: 0
+    };
+
+    // =========================================================================
+    // BILINGUAL DICTIONARY (BM & ENGLISH)
+    // =========================================================================
+    const I18N = {
+      ms: {
+        app_subtitle: "7 Modul Saringan & Risiko (CPG KKM: BMI Asia, Framingham CVD, FIB-4, APRI, Fagerström, Standard Drink & AUDIT-10)",
+        btn_copy_emr: "Salin Nota EMR / TPC",
+        btn_install_app: "Pasang App",
+        btn_share_link: "Kongsi Link",
+        btn_print: "Cetak / PDF",
+        btn_reset_all: "Pesakit Baru (Reset)",
+        shared_title: "Maklumat Asas & Darah Dikongsi (Auto-Isi Merentas Kalkulator)",
+        shared_hint: "Isi sekali di sini — BMI, Framingham, FIB-4 & APRI dikira serentak",
+        lbl_age: "Umur",
+        unit_years: "(tahun)",
+        lbl_sex: "Jantina",
+        sex_male: "Lelaki",
+        sex_female: "Perempuan",
+        lbl_weight: "Berat",
+        lbl_height: "Tinggi",
+        ph_age: "cth: 52",
+        ph_weight: "cth: 74.5",
+        ph_height: "cth: 165",
+        ph_ast: "cth: 48",
+        ph_alt: "cth: 56",
+        ph_plt: "cth: 210",
+        ph_waist: "L <90 / P <80",
+        ph_sbp: "cth: 138",
+        ph_tc: "cth: 5.6",
+        ph_hdl: "cth: 1.2",
+        ph_ldl: "Pilihan, cth: 3.4",
+        ph_vol: "cth: 330",
+        ph_abv: "cth: 5.0",
+        strip_lbl_bmi: "1. BMI (Asia)",
+        strip_lbl_fib4: "3. FIB-4 (Hati)",
+        tab_all: "Paparan Semua (7)",
+        opt_no: "Tidak",
+        opt_yes: "Ya",
+
+        // 1. BMI
+        bmi_title: "Indeks Jisim Tubuh (BMI) & Sasaran Berat",
+        bmi_tag: "CPG Obesiti Malaysia (Cut-off Asia-Pasifik)",
+        bmi_lbl_weight: "Berat Badan",
+        bmi_lbl_waist: "Ukur Lilit Pinggang",
+        unit_cm_opt: "(cm, pilihan)",
+        bmi_th_cat: "Kategori CPG Malaysia (Asia)",
+        bmi_th_range: "Julat BMI (kg/m²)",
+        bmi_row_uw: "Kurang Berat Badan (Underweight)",
+        bmi_row_norm: "Normal",
+        bmi_row_pre: "Pre-Obes (Overweight)",
+        bmi_row_ob1: "Obes Kelas I",
+        bmi_row_ob2: "Obes Kelas II",
+        bmi_row_ob3: "Obes Kelas III",
+        bmi_res_lbl: "Keputusan BMI",
+        bmi_empty_cat: "Masukkan berat & tinggi",
+        bmi_empty_det: "Julat berat ideal (BMI 18.5–22.9) dan sasaran penurunan 5%–10% akan dipaparkan secara automatik.",
+        bmi_strip_empty: "Isi berat & tinggi",
+
+        // 2. Framingham
+        frs_title: "Framingham General CVD Risk Score (10-Tahun)",
+        frs_tag: "CPG Dislipidemia Malaysia Edisi Ke-6 (2023)",
+        frs_lbl_mode: "Mod Pengiraan Framingham (D'Agostino 2008)",
+        frs_btn_lipid: "Mod Profil Lipid (mmol/L)",
+        frs_btn_bmi: "Mod Pejabat (Guna BMI Tanpa Lipid)",
+        frs_lbl_sbp: "Tekanan Darah Sistolik (SBP)",
+        frs_lbl_bptx: "Rawatan Ubat Darah Tinggi?",
+        frs_lbl_tc: "Jumlah Kolesterol (TC)",
+        frs_lbl_hdl: "Kolesterol HDL",
+        frs_lbl_ldl: "LDL-C Semasa",
+        unit_ldl_opt: "(mmol/L, semak sasaran)",
+        frs_lbl_smk: "Merokok Semasa?",
+        frs_lbl_dm: "Diabetes Mellitus?",
+        frs_ov_header: "Override Risiko Klinikal Automatik (CPG Dislipidemia 2023 — Jika berkaitan):",
+        frs_ov_vhr_html: "<strong>Risiko Sangat Tinggi:</strong> Penyakit CVD sedia ada (IHD/ACS, Strok/TIA, PAD), DM dengan kerosakan organ sasaran (proteinuria/retinopati) atau &ge;3 faktor risiko utama, atau CKD teruk (eGFR &lt;30).",
+        frs_ov_hr_html: "<strong>Risiko Tinggi Klinikal:</strong> DM tanpa kerosakan organ sasaran (&ge;10 tahun / faktor risiko tambahan), CKD sederhana (eGFR 30–59), atau faktor tunggal tinggi (LDL-C &gt;4.9 mmol/L / BP &ge;180/110).",
+        frs_res_lbl: "Risiko CVD 10-Tahun & Sasaran Rawatan",
+        frs_th_cat: "Kategori Risiko (CPG 2023)",
+        frs_th_score: "FRS 10-Thn",
+        frs_th_ldl: "Sasaran LDL-C",
+        frs_row_vh: "Sangat Tinggi (Very High)",
+        frs_row_h: "Tinggi (High)",
+        frs_row_h_cond: "> 20% (atau DM / CKD 3)",
+        frs_row_m: "Sederhana (Intermediate)",
+        frs_row_m_ldl: "<strong>&lt; 2.6 mmol/L</strong> (&lt;3.0 rendah-sed)",
+        frs_row_l: "Rendah (Low)",
+        frs_footnote: "*Nota: CPG Edisi Ke-6 (2023) menetapkan sasaran LDL-C ≤1.4 mmol/L (Sangat Tinggi) dan ≤1.8 mmol/L (Tinggi; berbanding ≤2.6 mmol/L dalam Edisi Ke-5).",
+        frs_strip_empty: "Risiko CVD 10-Thn",
+
+        // 3. FIB-4
+        fib4_title: "Fatty Liver Fibrosis Score (Indeks FIB-4)",
+        fib4_tag: "Konsensus MAFLD Malaysia — Saringan Penjagaan Primer",
+        fib4_formula: "<strong>Formula:</strong> FIB-4 = (Umur &times; AST) &divide; (Platelet &times; &radic;ALT)",
+        fib4_th_range: "Julat Skor FIB-4",
+        fib4_th_interp: "Interpretasi MAFLD / NAFLD",
+        fib4_r1_c1: "&lt; 1.30 <em>(&lt; 2.00 jika umur &ge; 65)</em>",
+        fib4_r1_c2: "Risiko Rendah Fibrosis Lanjut (Urus di klinik primer)",
+        fib4_r2_c1: "1.30 – 2.67 <em>(2.00 – 2.67 jika &ge; 65)</em>",
+        fib4_r2_c2: "Risiko Sederhana / Indeterminate (Pertimbang FibroScan)",
+        fib4_r3_c2: "Risiko Tinggi Fibrosis Lanjut F3–F4 (Rujuk Pakar)",
+        fib4_res_lbl: "Keputusan FIB-4",
+        fib4_empty_cat: "Masukkan Umur, AST, ALT & Platelet",
+        fib4_empty_det: "Digunakan untuk menolak kemungkinan fibrosis hati lanjut dalam kalangan pesakit MAFLD / hati berlemak, diabetes atau sindrom metabolik.",
+        fib4_strip_empty: "Umur, AST, ALT, Plt",
+
+        // 4. APRI
+        apri_title: "Skor APRI (AST to Platelet Ratio Index)",
+        apri_tag: "Saringan Fibrosis & Sirosis Hati (AST ULN Boleh Ubah)",
+        apri_lbl_ast: "AST Pesakit",
+        apri_lbl_uln: "AST Had Atas Normal (ULN)",
+        apri_formula: "<strong>Formula:</strong> APRI = [ (AST &divide; AST ULN) &divide; Platelet ] &times; 100. Nilai AST ULN disimpan automatik mengikut tetapan makmal klinik anda (default: 40 U/L).",
+        apri_th_score: "Skor APRI",
+        apri_th_interp: "Interpretasi Klinikal (Fibrosis / Sirosis)",
+        apri_r1: "Kemungkinan rendah fibrosis signifikan",
+        apri_r2: "Indeterminate / Sederhana (Pantau atau elastografi)",
+        apri_r3: "Meningkat (Melepasi ambang saringan awal sirosis ≥1.0)",
+        apri_r4: "Kemungkinan tinggi fibrosis signifikan (>1.5)",
+        apri_r5: "Risiko tinggi sirosis hati (Spesifisiti tinggi — rujuk lanjut)",
+        apri_res_lbl: "Keputusan APRI",
+        apri_empty_cat: "Masukkan AST, ULN & Platelet",
+        apri_empty_det: "Digunakan secara meluas dalam penilaian penyakit hati kronik, saringan Hepatitis B / C dan pemantauan risiko sirosis.",
+        apri_strip_empty: "AST, ULN & Plt",
+
+        // 5. FTND
+        ftnd_title: "Ujian Kebergantungan Nikotin Fagerström (FTND)",
+        ftnd_tag: "Garis Panduan Klinik Berhenti Merokok (KBM) KKM",
+        ftnd_res_lbl: "Skor Fagerström (0 – 10)",
+        ftnd_btn_clear: "Kosongkan Borang Fagerström",
+        ftnd_th_score: "Skor",
+        ftnd_th_level: "Tahap Ketagihan (FTND / Borang KBM)",
+        ftnd_r1: "Sangat Rendah <em>(KBM: Rendah 0–3)</em>",
+        ftnd_r2: "Rendah <em>(3=Rendah, 4=Sederhana KBM)</em>",
+        ftnd_r3: "Sederhana <em>(KBM: Sederhana 4–5)</em>",
+        ftnd_r4: "Tinggi <em>(KBM: Tinggi 6–10)</em>",
+        ftnd_r5: "Sangat Tinggi <em>(KBM: Tinggi 6–10)</em>",
+
+        // 6. Standard Drink
+        drink_title: "Pengiraan Standard Drink Alkohol",
+        drink_tag: "Piawaian Malaysia: 1 Standard Drink = 10g Alkohol Tulen",
+        drink_sec_a: "A. Klik Preset Minuman Biasa (Boleh gabung beberapa jenis minuman):",
+        drink_sec_b: "B. Tambahan Minuman Custom (cth: Tuak / Langkau / Botol Khusus):",
+        drink_lbl_vol: "Isipadu 1 Bekas",
+        drink_lbl_abv: "Kandungan Alkohol",
+        drink_lbl_qty: "Bilangan Diminum",
+        drink_formula: "<strong>Formula:</strong> Alkohol Tulen (g) = Isipadu (ml) &times; (ABV% &divide; 100) &times; 0.789 &nbsp;|&nbsp; <strong>Standard Drink</strong> = Gram Alkohol &divide; 10",
+        drink_res_lbl: "Jumlah Pengambilan (Satu Sesi / Hari)",
+        drink_btn_apply: "Masukkan ke Soalan 2 AUDIT-10 →",
+        drink_btn_reset: "Kosongkan Kiraan Minuman",
+
+        // 7. AUDIT-10
+        audit_title: "Saringan Alkohol AUDIT-10",
+        audit_tag: "Pelaporan Zon AUDIT-10 KKM Malaysia",
+        audit_lbl_scale: "Skala rujukan zon:",
+        audit_btn_kkm: "Zon KKM (8–12 / 13–19)",
+        audit_btn_who: "Zon WHO (8–15 / 16–19)",
+        audit_btn_nondrinker: "Pesakit Tidak Minum (Set Skor 0)",
+        audit_btn_clear: "Kosongkan AUDIT-10",
+        audit_th_zone: "Zon",
+        audit_th_action: "Tahap Risiko & Tindakan KKM",
+        zone_1: "Zon 1",
+        zone_2: "Zon 2",
+        zone_3: "Zon 3",
+        zone_4: "Zon 4",
+        audit_r1: "Risiko Rendah → Pendidikan Kesihatan Alkohol",
+        audit_r2: "Berisiko (Hazardous) → Nasihat Ringkas (Simple Advice)",
+        audit_r3: "Memudaratkan (Harmful) → Intervensi Ringkas & Susulan",
+        audit_r4: "Kemungkinan Kebergantungan → Rujuk Pegawai Perubatan / Pakar",
+
+        // Footer & Modal
+        footer_text: "Kalkulator NCD PKD Bagan Datuk — Alat bantu keputusan klinikal untuk kegunaan anggota kesihatan. Semua pengiraan diproses 100% secara setempat di pelayar peranti anda (tiada data pesakit dihantar ke pelayan luar). Sila rujuk CPG KKM terkini dan pertimbangan klinikal pegawai perubatan.",
+        modal_title: "Ringkasan Nota Klinikal (EMR / TPC-OHCIS)",
+        modal_desc: "Hanya kalkulator yang mempunyai input lengkap dimasukkan secara automatik. Anda boleh sunting teks sebelum menyalin:",
+        btn_close: "Tutup",
+        btn_copy_clip: "Salin ke Papan Klip"
+      },
+
+      en: {
+        app_subtitle: "7 Clinical Screening & Risk Modules (MOH Malaysia CPG: Asian BMI, Framingham CVD, FIB-4, APRI, Fagerström, Standard Drink & AUDIT-10)",
+        btn_copy_emr: "Copy EMR / TPC Note",
+        btn_install_app: "Install App",
+        btn_share_link: "Share Link",
+        btn_print: "Print / PDF",
+        btn_reset_all: "New Patient (Reset)",
+        shared_title: "Shared Patient Vitals & Labs (Auto-Fill Across Calculators)",
+        shared_hint: "Enter once here — BMI, Framingham, FIB-4 & APRI calculate simultaneously",
+        lbl_age: "Age",
+        unit_years: "(years)",
+        lbl_sex: "Sex",
+        sex_male: "Male",
+        sex_female: "Female",
+        lbl_weight: "Weight",
+        lbl_height: "Height",
+        ph_age: "e.g. 52",
+        ph_weight: "e.g. 74.5",
+        ph_height: "e.g. 165",
+        ph_ast: "e.g. 48",
+        ph_alt: "e.g. 56",
+        ph_plt: "e.g. 210",
+        ph_waist: "M <90 / F <80",
+        ph_sbp: "e.g. 138",
+        ph_tc: "e.g. 5.6",
+        ph_hdl: "e.g. 1.2",
+        ph_ldl: "Optional, e.g. 3.4",
+        ph_vol: "e.g. 330",
+        ph_abv: "e.g. 5.0",
+        strip_lbl_bmi: "1. BMI (Asian)",
+        strip_lbl_fib4: "3. FIB-4 (Liver)",
+        tab_all: "Show All (7)",
+        opt_no: "No",
+        opt_yes: "Yes",
+
+        // 1. BMI
+        bmi_title: "Body Mass Index (BMI) & Weight Target",
+        bmi_tag: "MOH Malaysia Obesity CPG (Asia-Pacific Cut-off)",
+        bmi_lbl_weight: "Body Weight",
+        bmi_lbl_waist: "Waist Circumference",
+        unit_cm_opt: "(cm, optional)",
+        bmi_th_cat: "Malaysian CPG Category (Asian)",
+        bmi_th_range: "BMI Range (kg/m²)",
+        bmi_row_uw: "Underweight",
+        bmi_row_norm: "Normal",
+        bmi_row_pre: "Pre-Obese (Overweight)",
+        bmi_row_ob1: "Obese Class I",
+        bmi_row_ob2: "Obese Class II",
+        bmi_row_ob3: "Obese Class III",
+        bmi_res_lbl: "BMI Result",
+        bmi_empty_cat: "Enter weight & height",
+        bmi_empty_det: "Ideal body weight range (BMI 18.5–22.9) and 5%–10% weight loss target will display automatically.",
+        bmi_strip_empty: "Enter weight & height",
+
+        // 2. Framingham
+        frs_title: "Framingham General CVD Risk Score (10-Year)",
+        frs_tag: "MOH Malaysia Dyslipidaemia CPG 6th Edition (2023)",
+        frs_lbl_mode: "Framingham Calculation Mode (D'Agostino 2008)",
+        frs_btn_lipid: "Lipid Profile Mode (mmol/L)",
+        frs_btn_bmi: "Office Mode (Uses BMI, No Lipids)",
+        frs_lbl_sbp: "Systolic Blood Pressure (SBP)",
+        frs_lbl_bptx: "On Antihypertensive Medication?",
+        frs_lbl_tc: "Total Cholesterol (TC)",
+        frs_lbl_hdl: "HDL Cholesterol",
+        frs_lbl_ldl: "Current LDL-C",
+        unit_ldl_opt: "(mmol/L, target check)",
+        frs_lbl_smk: "Current Smoker?",
+        frs_lbl_dm: "Diabetes Mellitus?",
+        frs_ov_header: "Automatic Clinical Risk Override (Dyslipidaemia CPG 2023 — If applicable):",
+        frs_ov_vhr_html: "<strong>Very High Risk:</strong> Established CVD (IHD/ACS, Stroke/TIA, PAD), DM with target organ damage (proteinuria/retinopathy) or &ge;3 major risk factors, or severe CKD (eGFR &lt;30).",
+        frs_ov_hr_html: "<strong>Clinical High Risk:</strong> DM without target organ damage (&ge;10 years duration / additional risk factor), moderate CKD (eGFR 30–59), or markedly elevated single risk factor (LDL-C &gt;4.9 mmol/L / BP &ge;180/110).",
+        frs_res_lbl: "10-Year CVD Risk & Treatment Target",
+        frs_th_cat: "Risk Category (CPG 2023)",
+        frs_th_score: "10-Yr FRS",
+        frs_th_ldl: "LDL-C Target",
+        frs_row_vh: "Very High Risk",
+        frs_row_h: "High Risk",
+        frs_row_h_cond: "> 20% (or DM / CKD 3)",
+        frs_row_m: "Intermediate (Moderate) Risk",
+        frs_row_m_ldl: "<strong>&lt; 2.6 mmol/L</strong> (&lt;3.0 low-mod)",
+        frs_row_l: "Low Risk",
+        frs_footnote: "*Note: 6th Edition CPG (2023) sets LDL-C target ≤1.4 mmol/L (Very High Risk) and ≤1.8 mmol/L (High Risk; updated from ≤2.6 mmol/L in 5th Ed).",
+        frs_strip_empty: "10-Yr CVD Risk",
+
+        // 3. FIB-4
+        fib4_title: "Fatty Liver Fibrosis Score (FIB-4 Index)",
+        fib4_tag: "Malaysian MAFLD Consensus — Primary Care Screening",
+        fib4_formula: "<strong>Formula:</strong> FIB-4 = (Age &times; AST) &divide; (Platelet &times; &radic;ALT)",
+        fib4_th_range: "FIB-4 Score Range",
+        fib4_th_interp: "MAFLD / NAFLD Interpretation",
+        fib4_r1_c1: "&lt; 1.30 <em>(&lt; 2.00 if age &ge; 65)</em>",
+        fib4_r1_c2: "Low Risk of Advanced Fibrosis (Manage in primary care)",
+        fib4_r2_c1: "1.30 – 2.67 <em>(2.00 – 2.67 if &ge; 65)</em>",
+        fib4_r2_c2: "Intermediate / Indeterminate Risk (Consider FibroScan)",
+        fib4_r3_c2: "High Risk of Advanced Fibrosis F3–F4 (Refer Specialist)",
+        fib4_res_lbl: "FIB-4 Result",
+        fib4_empty_cat: "Enter Age, AST, ALT & Platelet",
+        fib4_empty_det: "Used in primary care to rule out advanced liver fibrosis in patients with MAFLD / fatty liver, diabetes, or metabolic syndrome.",
+        fib4_strip_empty: "Age, AST, ALT, Plt",
+
+        // 4. APRI
+        apri_title: "APRI Score (AST to Platelet Ratio Index)",
+        apri_tag: "Liver Fibrosis & Cirrhosis Screening (Editable AST ULN)",
+        apri_lbl_ast: "Patient AST",
+        apri_lbl_uln: "AST Upper Limit of Normal (ULN)",
+        apri_formula: "<strong>Formula:</strong> APRI = [ (AST &divide; AST ULN) &divide; Platelet ] &times; 100. AST ULN is auto-saved for your clinic's lab reference (default: 40 U/L).",
+        apri_th_score: "APRI Score",
+        apri_th_interp: "Clinical Interpretation (Fibrosis / Cirrhosis)",
+        apri_r1: "Low likelihood of significant fibrosis",
+        apri_r2: "Indeterminate / Moderate (Monitor or elastography)",
+        apri_r3: "Elevated (Exceeds ≥1.0 early cirrhosis screening threshold)",
+        apri_r4: "High likelihood of significant fibrosis (>1.5)",
+        apri_r5: "High risk of liver cirrhosis (High specificity — refer)",
+        apri_res_lbl: "APRI Result",
+        apri_empty_cat: "Enter AST, ULN & Platelet",
+        apri_empty_det: "Widely used in chronic liver disease evaluation, Hepatitis B / C screening, and cirrhosis risk monitoring.",
+        apri_strip_empty: "AST, ULN & Plt",
+
+        // 5. FTND
+        ftnd_title: "Fagerström Test for Nicotine Dependence (FTND)",
+        ftnd_tag: "MOH Quit Smoking Clinic (KBM) Guidelines",
+        ftnd_res_lbl: "Fagerström Score (0 – 10)",
+        ftnd_btn_clear: "Clear Fagerström Form",
+        ftnd_th_score: "Score",
+        ftnd_th_level: "Dependence Level (FTND / MOH KBM Form)",
+        ftnd_r1: "Very Low <em>(KBM: Low 0–3)</em>",
+        ftnd_r2: "Low <em>(3=Low, 4=Moderate KBM)</em>",
+        ftnd_r3: "Moderate <em>(KBM: Moderate 4–5)</em>",
+        ftnd_r4: "High <em>(KBM: High 6–10)</em>",
+        ftnd_r5: "Very High <em>(KBM: High 6–10)</em>",
+
+        // 6. Standard Drink
+        drink_title: "Alcohol Standard Drink Calculator",
+        drink_tag: "Malaysian Standard: 1 Standard Drink = 10g Pure Alcohol",
+        drink_sec_a: "A. Click Common Drink Presets (Combine multiple drink types):",
+        drink_sec_b: "B. Add Custom Drink (e.g. Tuak / Langkau / Specific Container):",
+        drink_lbl_vol: "Volume per Container",
+        drink_lbl_abv: "Alcohol Content",
+        drink_lbl_qty: "Quantity Consumed",
+        drink_formula: "<strong>Formula:</strong> Pure Alcohol (g) = Volume (ml) &times; (ABV% &divide; 100) &times; 0.789 &nbsp;|&nbsp; <strong>Standard Drinks</strong> = Grams of Alcohol &divide; 10",
+        drink_res_lbl: "Total Intake (Single Session / Day)",
+        drink_btn_apply: "Apply to AUDIT-10 Question 2 →",
+        drink_btn_reset: "Reset Drink Count",
+
+        // 7. AUDIT-10
+        audit_title: "AUDIT-10 Alcohol Screening",
+        audit_tag: "MOH Malaysia AUDIT-10 Zone Reporting",
+        audit_lbl_scale: "Reference zone scale:",
+        audit_btn_kkm: "MOH Zones (8–12 / 13–19)",
+        audit_btn_who: "WHO Zones (8–15 / 16–19)",
+        audit_btn_nondrinker: "Non-Drinker (Quick Set Score 0)",
+        audit_btn_clear: "Clear AUDIT-10",
+        audit_th_zone: "Zone",
+        audit_th_action: "Risk Level & MOH Action",
+        zone_1: "Zone 1",
+        zone_2: "Zone 2",
+        zone_3: "Zone 3",
+        zone_4: "Zone 4",
+        audit_r1: "Low Risk → Alcohol Health Education",
+        audit_r2: "Hazardous Use → Simple Advice & Health Education",
+        audit_r3: "Harmful Use → Brief Intervention & Follow-up",
+        audit_r4: "Probable Dependence → Refer Medical Officer / Specialist",
+
+        // Footer & Modal
+        footer_text: "Kalkulator NCD PKD Bagan Datuk — Clinical decision support tool for healthcare staff. All calculations run 100% locally in your browser (no patient data is sent to external servers). Always refer to latest MOH CPGs and clinical judgement.",
+        modal_title: "Clinical Summary Note (EMR / TPC-OHCIS)",
+        modal_desc: "Only calculators with complete inputs are included automatically. You can edit the text before copying:",
+        btn_close: "Close",
+        btn_copy_clip: "Copy to Clipboard"
+      }
+    };
+
+    const FTND_ITEMS = [
+      {
+        q: {
+          ms: "1. Berapa cepatkah anda menghisap rokok yang pertama selepas bangun dari tidur?",
+          en: "1. How soon after you wake up do you smoke your first cigarette?"
+        },
+        opts: [
+          { ms: "Dalam masa 5 minit", en: "Within 5 minutes", val: 3 },
+          { ms: "6 hingga 30 minit", en: "6 to 30 minutes", val: 2 },
+          { ms: "31 hingga 60 minit", en: "31 to 60 minutes", val: 1 },
+          { ms: "Selepas 60 minit", en: "After 60 minutes", val: 0 }
+        ]
+      },
+      {
+        q: {
+          ms: "2. Adakah anda berasa sukar untuk tidak merokok di tempat-tempat larangan merokok (cth: klinik, rumah ibadat, pengangkutan awam)?",
+          en: "2. Do you find it difficult to refrain from smoking in places where it is forbidden (e.g. clinics, places of worship, public transport)?"
+        },
+        opts: [
+          { ms: "Ya", en: "Yes", val: 1 },
+          { ms: "Tidak", en: "No", val: 0 }
+        ]
+      },
+      {
+        q: {
+          ms: "3. Rokok pada waktu manakah yang paling sukar untuk anda tinggalkan?",
+          en: "3. Which cigarette would you hate most to give up?"
+        },
+        opts: [
+          { ms: "Rokok pertama pada waktu pagi", en: "The first one in the morning", val: 1 },
+          { ms: "Waktu-waktu lain", en: "All others", val: 0 }
+        ]
+      },
+      {
+        q: {
+          ms: "4. Berapa batang rokok yang anda hisap dalam sehari?",
+          en: "4. How many cigarettes per day do you smoke?"
+        },
+        opts: [
+          { ms: "10 batang atau kurang", en: "10 or less", val: 0 },
+          { ms: "11 hingga 20 batang", en: "11 to 20", val: 1 },
+          { ms: "21 hingga 30 batang", en: "21 to 30", val: 2 },
+          { ms: "31 batang atau lebih", en: "31 or more", val: 3 }
+        ]
+      },
+      {
+        q: {
+          ms: "5. Adakah anda merokok lebih kerap dalam beberapa jam pertama selepas bangun tidur berbanding waktu lain sepanjang hari?",
+          en: "5. Do you smoke more frequently during the first hours after waking than during the rest of the day?"
+        },
+        opts: [
+          { ms: "Ya", en: "Yes", val: 1 },
+          { ms: "Tidak", en: "No", val: 0 }
+        ]
+      },
+      {
+        q: {
+          ms: "6. Adakah anda masih merokok walaupun sakit teruk sehingga terpaksa berbaring di katil sepanjang hari?",
+          en: "6. Do you smoke even if you are so ill that you are in bed most of the day?"
+        },
+        opts: [
+          { ms: "Ya", en: "Yes", val: 1 },
+          { ms: "Tidak", en: "No", val: 0 }
+        ]
+      }
+    ];
+
+    const DRINK_PRESETS = [
+      { id: "beer_can", ms: "Bir Biasa (1 Tin)", en: "Regular Beer (1 Can)", vol: 320, abv: 5.0 },
+      { id: "beer_big", ms: "Bir Botol Besar (Quart)", en: "Large Beer Bottle (Quart)", vol: 640, abv: 5.0 },
+      { id: "strong_can", ms: "Strong Beer (1 Tin)", en: "Strong Beer (1 Can)", vol: 320, abv: 8.0 },
+      { id: "strong_tall", ms: "Strong Beer (Tin Tinggi)", en: "Strong Beer (Tall Can)", vol: 500, abv: 8.8 },
+      { id: "wine_glass", ms: "Wain (1 Gelas Standard)", en: "Wine (1 Standard Glass)", vol: 150, abv: 12.0 },
+      { id: "spirit_shot", ms: "Spirit / Whisky (1 Shot)", en: "Spirit / Whisky (1 Shot)", vol: 30, abv: 40.0 },
+      { id: "tuak_glass", ms: "Tuak / Toddy (1 Gelas)", en: "Tuak / Toddy (1 Glass)", vol: 250, abv: 6.0 },
+      { id: "langkau_cup", ms: "Langkau / Montoku (1 Cawan Kecil)", en: "Langkau / Montoku (1 Small Cup)", vol: 50, abv: 35.0 }
+    ];
+
+    const FREQ_OPTS_STD = [
+      { ms: "Tidak pernah", en: "Never", val: 0 },
+      { ms: "Kurang dari sekali sebulan", en: "Less than monthly", val: 1 },
+      { ms: "Sekali sebulan", en: "Monthly", val: 2 },
+      { ms: "Sekali seminggu", en: "Weekly", val: 3 },
+      { ms: "Hampir setiap hari", en: "Daily or almost daily", val: 4 }
+    ];
+
+    const AUDIT_ITEMS = [
+      {
+        q: {
+          ms: "1. Berapa kerap anda minum minuman beralkohol?",
+          en: "1. How often do you have a drink containing alcohol?"
+        },
+        opts: [
+          { ms: "Tidak pernah", en: "Never", val: 0 },
+          { ms: "Sekali sebulan atau kurang", en: "Monthly or less", val: 1 },
+          { ms: "2 hingga 4 kali sebulan", en: "2 to 4 times a month", val: 2 },
+          { ms: "2 hingga 3 kali seminggu", en: "2 to 3 times a week", val: 3 },
+          { ms: "4 kali atau lebih seminggu", en: "4 or more times a week", val: 4 }
+        ]
+      },
+      {
+        q: {
+          ms: "2. Berapa banyak standard drink beralkohol yang biasa anda minum pada hari anda minum?",
+          en: "2. How many standard drinks containing alcohol do you have on a typical day when you are drinking?"
+        },
+        opts: [
+          { ms: "1 atau 2", en: "1 or 2", val: 0 },
+          { ms: "3 atau 4", en: "3 or 4", val: 1 },
+          { ms: "5 atau 6", en: "5 or 6", val: 2 },
+          { ms: "7 hingga 9", en: "7 to 9", val: 3 },
+          { ms: "10 atau lebih", en: "10 or more", val: 4 }
+        ]
+      },
+      {
+        q: {
+          ms: "3. Berapa kerap anda minum 6 atau lebih standard drink pada satu masa?",
+          en: "3. How often do you have 6 or more standard drinks on one occasion?"
+        },
+        opts: FREQ_OPTS_STD
+      },
+      {
+        q: {
+          ms: "4. Dalam tempoh setahun lepas, berapa kerap anda mendapati diri anda tidak dapat berhenti minum setelah mula minum?",
+          en: "4. How often during the last year have you found that you were not able to stop drinking once you had started?"
+        },
+        opts: FREQ_OPTS_STD
+      },
+      {
+        q: {
+          ms: "5. Dalam tempoh setahun lepas, berapa kerap anda gagal melakukan perkara yang sepatutnya anda lakukan kerana minum alkohol?",
+          en: "5. How often during the last year have you failed to do what was normally expected of you because of drinking?"
+        },
+        opts: FREQ_OPTS_STD
+      },
+      {
+        q: {
+          ms: "6. Dalam tempoh setahun lepas, berapa kerap anda memerlukan minuman alkohol pertama pada waktu pagi untuk memulihkan diri selepas minum banyak pada malam sebelumnya?",
+          en: "6. How often during the last year have you needed a first drink in the morning to get yourself going after a heavy drinking session?"
+        },
+        opts: FREQ_OPTS_STD
+      },
+      {
+        q: {
+          ms: "7. Dalam tempoh setahun lepas, berapa kerap anda berasa bersalah atau menyesal selepas minum alkohol?",
+          en: "7. How often during the last year have you had a feeling of guilt or remorse after drinking?"
+        },
+        opts: FREQ_OPTS_STD
+      },
+      {
+        q: {
+          ms: "8. Dalam tempoh setahun lepas, berapa kerap anda tidak dapat mengingati apa yang berlaku pada malam sebelumnya kerana minum alkohol?",
+          en: "8. How often during the last year have you been unable to remember what happened the night before because of your drinking?"
+        },
+        opts: FREQ_OPTS_STD
+      },
+      {
+        q: {
+          ms: "9. Adakah anda atau orang lain pernah tercedera akibat daripada pengambilan alkohol anda?",
+          en: "9. Have you or someone else been injured because of your drinking?"
+        },
+        opts: [
+          { ms: "Tidak", en: "No", val: 0 },
+          { ms: "Ya, tetapi bukan dalam tempoh setahun lepas", en: "Yes, but not in the last year", val: 2 },
+          { ms: "Ya, dalam tempoh setahun lepas", en: "Yes, during the last year", val: 4 }
+        ]
+      },
+      {
+        q: {
+          ms: "10. Adakah saudara-mara, kawan, doktor, atau anggota kesihatan lain pernah berasa bimbang tentang pengambilan alkohol anda atau mencadangkan supaya anda mengurangkannya?",
+          en: "10. Has a relative, friend, doctor, or other health care worker been concerned about your drinking or suggested you cut down?"
+        },
+        opts: [
+          { ms: "Tidak", en: "No", val: 0 },
+          { ms: "Ya, tetapi bukan dalam tempoh setahun lepas", en: "Yes, but not in the last year", val: 2 },
+          { ms: "Ya, dalam tempoh setahun lepas", en: "Yes, during the last year", val: 4 }
+        ]
+      }
+    ];
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ms[key] || key;
+    }
+
+    function isEn() {
+      return state.lang === 'en';
+    }
+
+    // =========================================================================
+    // INITIALIZATION & LANGUAGE SWITCHING
+    // =========================================================================
+    function initApp() {
+      DRINK_PRESETS.forEach(p => { state.drinkCounts[p.id] = 0; });
+
+      try {
+        const savedUln = localStorage.getItem('kkm_ast_uln');
+        if (savedUln && !isNaN(parseFloat(savedUln)) && parseFloat(savedUln) > 0) {
+          document.getElementById('sh_uln').value = savedUln;
+          document.getElementById('apri_uln').value = savedUln;
+        }
+        const savedLang = localStorage.getItem('pkdbd_lang');
+        if (savedLang === 'en' || savedLang === 'ms') {
+          state.lang = savedLang;
+        }
+      } catch (e) {}
+
+      applyLanguageUI();
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'ms' && lang !== 'en') return;
+      state.lang = lang;
+      try {
+        localStorage.setItem('pkdbd_lang', lang);
+      } catch (e) {}
+      applyLanguageUI();
+      if (document.getElementById('summaryModal').classList.contains('open')) {
+        document.getElementById('emrText').value = buildClinicalSummaryText();
+      }
+    }
+
+    function applyLanguageUI() {
+      const lang = state.lang;
+      document.documentElement.lang = lang;
+
+      // Toggle active buttons in header & modal
+      document.getElementById('btn_lang_ms').classList.toggle('active', lang === 'ms');
+      document.getElementById('btn_lang_en').classList.toggle('active', lang === 'en');
+      document.getElementById('modal_lang_ms').classList.toggle('active', lang === 'ms');
+      document.getElementById('modal_lang_en').classList.toggle('active', lang === 'en');
+
+      // Static text translations
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key] !== undefined) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      // Rich HTML translations
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (I18N[lang][key] !== undefined) {
+          el.innerHTML = I18N[lang][key];
+        }
+      });
+
+      // Placeholders
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (I18N[lang][key] !== undefined) {
+          el.setAttribute('placeholder', I18N[lang][key]);
+        }
+      });
+
+      // Re-render dynamic lists while preserving user selections/counts
+      renderFtndQuestions();
+      renderDrinkPresets();
+      renderAuditQuestions();
+      updateAuditScaleHeaders();
+
+      // Recompute all live calculator outputs in current language
+      recalcAll();
+      calcFTND();
+      calcAUDIT();
+    }
+
+    function showToast(msg) {
+      const tEl = document.getElementById('toastMsg');
+      tEl.textContent = msg;
+      tEl.classList.add('show');
+      setTimeout(() => tEl.classList.remove('show'), 2200);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.calc-card').forEach(card => {
+        if (tabId === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.toggle('hidden', card.getAttribute('data-module') !== tabId);
+        }
+      });
+    }
+
+    function getNum(id) {
+      const el = document.getElementById(id);
+      if (!el || el.value === '') return null;
+      const v = parseFloat(el.value);
+      return (isNaN(v) || v <= 0) ? null : v;
+    }
+
+    function setBoxTone(boxId, tone) {
+      const box = document.getElementById(boxId);
+      box.className = 'result-box' + (tone ? ' tone-' + tone : '');
+    }
+
+    // =========================================================================
+    // SHARED INPUT SYNCING
+    // =========================================================================
+    function setSex(sex) {
+      state.sex = sex;
+      document.getElementById('sex_m').classList.toggle('active', sex === 'M');
+      document.getElementById('sex_f').classList.toggle('active', sex === 'F');
+      recalcAll();
+    }
+
+    function setUln(val) {
+      document.getElementById('sh_uln').value = val;
+      saveAndSyncUln();
+    }
+
+    function saveAndSyncUln() {
+      const val = document.getElementById('sh_uln').value;
+      document.getElementById('apri_uln').value = val;
+      try {
+        if (parseFloat(val) > 0) localStorage.setItem('kkm_ast_uln', val);
+      } catch (e) {}
+      calcAPRI();
+    }
+
+    function syncSharedInputs() {
+      document.getElementById('bmi_weight').value = document.getElementById('sh_weight').value;
+      document.getElementById('bmi_height').value = document.getElementById('sh_height').value;
+      document.getElementById('fib4_age').value = document.getElementById('sh_age').value;
+      document.getElementById('fib4_ast').value = document.getElementById('sh_ast').value;
+      document.getElementById('fib4_alt').value = document.getElementById('sh_alt').value;
+      document.getElementById('fib4_plt').value = document.getElementById('sh_plt').value;
+      document.getElementById('apri_ast').value = document.getElementById('sh_ast').value;
+      document.getElementById('apri_plt').value = document.getElementById('sh_plt').value;
+      recalcAll();
+    }
+
+    function mirrorToShared(field, val) {
+      const map = {
+        age: 'sh_age',
+        weight: 'sh_weight',
+        height: 'sh_height',
+        ast: 'sh_ast',
+        alt: 'sh_alt',
+        plt: 'sh_plt',
+        uln: 'sh_uln'
+      };
+      if (map[field]) {
+        document.getElementById(map[field]).value = val;
+      }
+      if (field === 'uln') {
+        saveAndSyncUln();
+      } else {
+        syncSharedInputs();
+      }
+    }
+
+    function recalcAll() {
+      calcBMI();
+      calcFRS();
+      calcFIB4();
+      calcAPRI();
+      calcDrinks();
+    }
+
+    // =========================================================================
+    // 1. BMI (ASIA / CPG MALAYSIA)
+    // =========================================================================
+    function calcBMI() {
+      const w = getNum('sh_weight');
+      const hCm = getNum('sh_height');
+      const waist = getNum('bmi_waist');
+
+      if (!w || !hCm) {
+        setBoxTone('res_bmi_box', '');
+        document.getElementById('res_bmi_val').textContent = '—';
+        document.getElementById('res_bmi_cat').textContent = t('bmi_empty_cat');
+        document.getElementById('res_bmi_details').textContent = t('bmi_empty_det');
+        document.getElementById('strip_bmi').textContent = '—';
+        document.getElementById('strip_bmi_sub').textContent = t('bmi_strip_empty');
+        delete state.summaryResults.bmi;
+        return;
+      }
+
+      const hM = hCm / 100;
+      const bmi = w / (hM * hM);
+      const minIdeal = 18.5 * hM * hM;
+      const maxIdeal = 22.9 * hM * hM;
+
+      let cat = '';
+      let tone = '';
+      if (bmi < 18.5) {
+        cat = isEn() ? 'Underweight' : 'Kurang Berat Badan (Underweight)';
+        tone = 'warn';
+      } else if (bmi < 23.0) {
+        cat = isEn() ? 'Normal (Asian CPG)' : 'Normal (CPG Asia)';
+        tone = 'ok';
+      } else if (bmi < 27.5) {
+        cat = isEn() ? 'Pre-Obese / Overweight' : 'Pre-Obes / Lebih Berat Badan';
+        tone = 'warn';
+      } else if (bmi < 35.0) {
+        cat = isEn() ? 'Obese Class I' : 'Obes Kelas I';
+        tone = 'orange';
+      } else if (bmi < 40.0) {
+        cat = isEn() ? 'Obese Class II' : 'Obes Kelas II';
+        tone = 'danger';
+      } else {
+        cat = isEn() ? 'Obese Class III' : 'Obes Kelas III';
+        tone = 'danger';
+      }
+
+      let detailsHtml = '<ul>';
+      if (isEn()) {
+        detailsHtml += `<li><strong>Ideal Weight (BMI 18.5–22.9):</strong> ${minIdeal.toFixed(1)} – ${maxIdeal.toFixed(1)} kg</li>`;
+        if (bmi >= 23.0) {
+          const loss5 = w * 0.95;
+          const loss10 = w * 0.90;
+          const diffIdeal = w - maxIdeal;
+          detailsHtml += `<li><strong>5%–10% Weight Loss Target (6 months):</strong> ${loss10.toFixed(1)} – ${loss5.toFixed(1)} kg (lose ${(w * 0.05).toFixed(1)}–${(w * 0.10).toFixed(1)} kg)</li>`;
+          detailsHtml += `<li>Weight above normal upper limit: +${diffIdeal.toFixed(1)} kg</li>`;
+        } else if (bmi < 18.5) {
+          detailsHtml += `<li>Gain ~${(minIdeal - w).toFixed(1)} kg to reach BMI 18.5 kg/m².</li>`;
+        }
+      } else {
+        detailsHtml += `<li><strong>Berat Ideal (BMI 18.5–22.9):</strong> ${minIdeal.toFixed(1)} – ${maxIdeal.toFixed(1)} kg</li>`;
+        if (bmi >= 23.0) {
+          const loss5 = w * 0.95;
+          const loss10 = w * 0.90;
+          const diffIdeal = w - maxIdeal;
+          detailsHtml += `<li><strong>Sasaran Penurunan 5%–10% (6 bulan):</strong> ${loss10.toFixed(1)} – ${loss5.toFixed(1)} kg (kurangkan ${(w * 0.05).toFixed(1)}–${(w * 0.10).toFixed(1)} kg)</li>`;
+          detailsHtml += `<li>Lebihan daripada had atas normal: +${diffIdeal.toFixed(1)} kg</li>`;
+        } else if (bmi < 18.5) {
+          detailsHtml += `<li>Perlu tambah ~${(minIdeal - w).toFixed(1)} kg untuk capai BMI 18.5 kg/m².</li>`;
+        }
+      }
+
+      let waistNoteEmr = '';
+      if (waist) {
+        const cutoff = state.sex === 'M' ? 90 : 80;
+        const centralObese = waist >= cutoff;
+        if (isEn()) {
+          detailsHtml += `<li><strong>Waist Circumference (${waist} cm):</strong> ${centralObese ? `Abdominal Obesity (&ge;${cutoff} cm)` : `Normal (&lt;${cutoff} cm)`}</li>`;
+          waistNoteEmr = `, Waist: ${waist} cm (${centralObese ? 'Abdominal Obesity' : 'Normal'})`;
+        } else {
+          detailsHtml += `<li><strong>Ukur Lilit Pinggang (${waist} cm):</strong> ${centralObese ? `Obesiti Abdomen (&ge;${cutoff} cm)` : `Normal (&lt;${cutoff} cm)`}</li>`;
+          waistNoteEmr = `, Pinggang: ${waist} cm (${centralObese ? 'Obesiti Abdomen' : 'Normal'})`;
+        }
+      }
+      detailsHtml += '</ul>';
+
+      setBoxTone('res_bmi_box', tone);
+      document.getElementById('res_bmi_val').textContent = bmi.toFixed(1) + ' kg/m²';
+      document.getElementById('res_bmi_cat').textContent = cat;
+      document.getElementById('res_bmi_details').innerHTML = detailsHtml;
+
+      document.getElementById('strip_bmi').textContent = bmi.toFixed(1) + ' kg/m²';
+      document.getElementById('strip_bmi_sub').textContent = cat;
+
+      state.summaryResults.bmi = `BMI: ${bmi.toFixed(1)} kg/m² (${cat}${waistNoteEmr})`;
+    }
+
+    // =========================================================================
+    // 2. FRAMINGHAM GENERAL CVD 10-YEAR RISK (D'AGOSTINO 2008 / CPG 2023)
+    // =========================================================================
+    function setFrsMode(mode) {
+      state.frsMode = mode;
+      document.getElementById('frs_mode_lipid').classList.toggle('active', mode === 'lipid');
+      document.getElementById('frs_mode_bmi').classList.toggle('active', mode === 'bmi');
+      document.getElementById('frs_tc_wrap').style.display = mode === 'lipid' ? '' : 'none';
+      document.getElementById('frs_hdl_wrap').style.display = mode === 'lipid' ? '' : 'none';
+      calcFRS();
+    }
+
+    function setFrsToggle(key, val) {
+      state[key] = val;
+      const prefix = key === 'bpTx' ? 'frs_bp' : (key === 'smoker' ? 'frs_smk' : 'frs_dm');
+      document.getElementById(prefix + '_no').classList.toggle('active', !val);
+      document.getElementById(prefix + '_yes').classList.toggle('active', val);
+      calcFRS();
+    }
+
+    function calcFRS() {
+      const age = getNum('sh_age');
+      const sbp = getNum('frs_sbp');
+      const ldl = getNum('frs_ldl');
+      const ovVhr = document.getElementById('frs_ov_vhr').checked;
+      const ovHr = document.getElementById('frs_ov_hr').checked;
+
+      let frsPct = null;
+      let ageNote = '';
+
+      if (age && sbp) {
+        const calcAge = Math.min(Math.max(age, 30), 79);
+        if (age < 30 || age > 79) {
+          ageNote = isEn()
+            ? `<li><em>Note:</em> Framingham equation is validated for ages 30–79 years (calculated using boundary age ${calcAge} years).</li>`
+            : `<li><em>Perhatian:</em> Formula Framingham divalidasi untuk umur 30–79 tahun (dikira menggunakan umur sempadan ${calcAge} tahun).</li>`;
+        }
+
+        const lnAge = Math.log(calcAge);
+        const lnSbp = Math.log(sbp);
+        const smk = state.smoker ? 1 : 0;
+        const dm = state.dm ? 1 : 0;
+
+        if (state.frsMode === 'lipid') {
+          const tcMmol = getNum('frs_tc');
+          const hdlMmol = getNum('frs_hdl');
+          if (tcMmol && hdlMmol) {
+            const lnTc = Math.log(tcMmol * 38.67);
+            const lnHdl = Math.log(hdlMmol * 38.67);
+
+            if (state.sex === 'M') {
+              const bSbp = state.bpTx ? 1.99881 : 1.93303;
+              const L = 3.06117 * lnAge + 1.12370 * lnTc - 0.93263 * lnHdl + bSbp * lnSbp + 0.65451 * smk + 0.57367 * dm;
+              frsPct = (1 - Math.pow(0.88936, Math.exp(L - 23.9802))) * 100;
+            } else {
+              const bSbp = state.bpTx ? 2.82263 : 2.76157;
+              const L = 2.32888 * lnAge + 1.20904 * lnTc - 0.70833 * lnHdl + bSbp * lnSbp + 0.52873 * smk + 0.69154 * dm;
+              frsPct = (1 - Math.pow(0.95012, Math.exp(L - 26.1931))) * 100;
+            }
+          }
+        } else {
+          const w = getNum('sh_weight');
+          const hCm = getNum('sh_height');
+          if (w && hCm) {
+            const bmi = w / Math.pow(hCm / 100, 2);
+            const lnBmi = Math.log(bmi);
+
+            if (state.sex === 'M') {
+              const bSbp = state.bpTx ? 1.92672 : 1.85508;
+              const L = 3.11296 * lnAge + 0.79277 * lnBmi + bSbp * lnSbp + 0.70953 * smk + 0.53160 * dm;
+              frsPct = (1 - Math.pow(0.88431, Math.exp(L - 23.9388))) * 100;
+            } else {
+              const bSbp = state.bpTx ? 2.88267 : 2.81291;
+              const L = 2.72107 * lnAge + 0.51125 * lnBmi + bSbp * lnSbp + 0.61868 * smk + 0.77763 * dm;
+              frsPct = (1 - Math.pow(0.94833, Math.exp(L - 26.0145))) * 100;
+            }
+          }
+        }
+      }
+
+      if (frsPct === null && !ovVhr && !ovHr) {
+        setBoxTone('res_frs_box', '');
+        document.getElementById('res_frs_val').textContent = '—';
+        if (isEn()) {
+          document.getElementById('res_frs_cat').textContent = state.frsMode === 'lipid'
+            ? 'Complete Age, SBP, TC & HDL'
+            : 'Complete Age, Weight, Height & SBP';
+          document.getElementById('res_frs_details').textContent = "Uses D'Agostino (2008) General CVD equation with automatic 1 mmol/L = 38.67 mg/dL conversion.";
+        } else {
+          document.getElementById('res_frs_cat').textContent = state.frsMode === 'lipid'
+            ? 'Lengkapkan Umur, SBP, TC & HDL'
+            : 'Lengkapkan Umur, Berat, Tinggi & SBP';
+          document.getElementById('res_frs_details').textContent = "Menggunakan persamaan D'Agostino (2008) dengan penukaran automatik 1 mmol/L = 38.67 mg/dL.";
+        }
+        document.getElementById('strip_frs').textContent = '—';
+        document.getElementById('strip_frs_sub').textContent = t('frs_strip_empty');
+        delete state.summaryResults.frs;
+        return;
+      }
+
+      let riskCat = '';
+      let targetLdl = 3.0;
+      let targetText = '';
+      let tone = 'ok';
+
+      const autoHighByInput = state.dm || (sbp && sbp >= 180) || (ldl && ldl > 4.9);
+
+      if (ovVhr) {
+        riskCat = isEn() ? 'Very High Risk' : 'Risiko Sangat Tinggi (Very High Risk)';
+        targetLdl = 1.4;
+        targetText = isEn() ? '≤ 1.4 mmol/L (& ≥ 50% reduction from baseline)' : '≤ 1.4 mmol/L (& penurunan ≥ 50% dari baseline)';
+        tone = 'danger';
+      } else if (ovHr || autoHighByInput || (frsPct !== null && frsPct > 20)) {
+        riskCat = isEn() ? 'High Risk' : 'Risiko Tinggi (High Risk)';
+        targetLdl = 1.8;
+        targetText = isEn() ? '≤ 1.8 mmol/L (& ≥ 50% reduction from baseline)' : '≤ 1.8 mmol/L (& penurunan ≥ 50% dari baseline)';
+        tone = 'orange';
+      } else if (frsPct !== null && frsPct >= 10) {
+        riskCat = isEn() ? 'Intermediate (Moderate) Risk' : 'Risiko Sederhana (Intermediate Risk)';
+        targetLdl = 2.6;
+        targetText = isEn() ? '< 2.6 mmol/L (or < 3.0 mmol/L if low-moderate risk)' : '< 2.6 mmol/L (atau < 3.0 mmol/L jika risiko sederhana-rendah)';
+        tone = 'warn';
+      } else {
+        riskCat = isEn() ? 'Low Risk' : 'Risiko Rendah (Low Risk)';
+        targetLdl = 3.0;
+        targetText = '< 3.0 mmol/L';
+        tone = 'ok';
+      }
+
+      let scoreDisplay = '';
+      if (frsPct !== null) {
+        scoreDisplay = frsPct > 30 ? `${frsPct.toFixed(1)}% (>30%)` : `${frsPct.toFixed(1)}%`;
+      } else {
+        scoreDisplay = ovVhr ? (isEn() ? 'Very High' : 'Sangat Tinggi') : (isEn() ? 'High Risk' : 'Risiko Tinggi');
+      }
+
+      let details = '<ul>';
+      if (isEn()) {
+        details += `<li><strong>LDL-C Target (CPG 2023):</strong> ${targetText}</li>`;
+        if (state.frsMode === 'bmi' && frsPct !== null) {
+          details += `<li><em>Office (BMI) Mode:</em> Used when laboratory lipid profile is pending.</li>`;
+        }
+        if (ovVhr) {
+          details += `<li>Category determined by Very High Risk clinical criteria (independent of Framingham score).</li>`;
+        } else if ((ovHr || autoHighByInput) && frsPct !== null && frsPct <= 20) {
+          details += `<li>Upgraded to <strong>High Risk</strong> based on CPG clinical risk factors (e.g. Diabetes / SBP &ge;180 / LDL &gt;4.9).</li>`;
+        }
+      } else {
+        details += `<li><strong>Sasaran LDL-C (CPG 2023):</strong> ${targetText}</li>`;
+        if (state.frsMode === 'bmi' && frsPct !== null) {
+          details += `<li><em>Mod Pejabat (BMI):</em> Digunakan sementara menunggu profil lipid makmal.</li>`;
+        }
+        if (ovVhr) {
+          details += `<li>Kategori ditentukan oleh kriteria klinikal Risiko Sangat Tinggi (tidak bergantung kepada FRS semata-mata).</li>`;
+        } else if ((ovHr || autoHighByInput) && frsPct !== null && frsPct <= 20) {
+          details += `<li>Dinaikkan ke <strong>Risiko Tinggi</strong> mengikut faktor klinikal CPG (cth: Diabetes / SBP &ge;180 / LDL &gt;4.9).</li>`;
+        }
+      }
+
+      let ldlEmr = '';
+      if (ldl) {
+        const achieved = targetLdl <= 1.8 ? (ldl <= targetLdl) : (ldl < targetLdl);
+        if (achieved) {
+          details += isEn()
+            ? `<li><strong>Current LDL-C (${ldl.toFixed(2)} mmol/L):</strong> At target (${targetLdl <= 1.8 ? '&le;' : '&lt;'}${targetLdl.toFixed(1)} mmol/L).</li>`
+            : `<li><strong>Status LDL-C Semasa (${ldl.toFixed(2)} mmol/L):</strong> Mencapai sasaran (${targetLdl <= 1.8 ? '&le;' : '&lt;'}${targetLdl.toFixed(1)} mmol/L).</li>`;
+          ldlEmr = isEn() ? `, LDL ${ldl.toFixed(2)} (At target)` : `, LDL ${ldl.toFixed(2)} (Capai sasaran)`;
+        } else {
+          const diff = ldl - targetLdl;
+          const pctNeed = (diff / ldl) * 100;
+          details += isEn()
+            ? `<li><strong>Current LDL-C (${ldl.toFixed(2)} mmol/L):</strong> Above target — needs reduction of at least <strong>${diff.toFixed(2)} mmol/L (${pctNeed.toFixed(0)}%)</strong>.</li>`
+            : `<li><strong>Status LDL-C Semasa (${ldl.toFixed(2)} mmol/L):</strong> Belum capai sasaran — perlu turun sekurang-kurangnya <strong>${diff.toFixed(2)} mmol/L (${pctNeed.toFixed(0)}%)</strong>.</li>`;
+          ldlEmr = isEn()
+            ? `, LDL ${ldl.toFixed(2)} (Target ${targetLdl <= 1.8 ? '<=' : '<'}${targetLdl.toFixed(1)} mmol/L)`
+            : `, LDL ${ldl.toFixed(2)} (Sasaran ${targetLdl <= 1.8 ? '<=' : '<'}${targetLdl.toFixed(1)} mmol/L)`;
+        }
+      }
+      details += ageNote;
+      details += '</ul>';
+
+      setBoxTone('res_frs_box', tone);
+      document.getElementById('res_frs_val').textContent = scoreDisplay;
+      document.getElementById('res_frs_cat').textContent = riskCat;
+      document.getElementById('res_frs_details').innerHTML = details;
+
+      document.getElementById('strip_frs').textContent = frsPct !== null ? `${frsPct.toFixed(1)}%` : (ovVhr ? 'VHR' : 'HR');
+      document.getElementById('strip_frs_sub').textContent = riskCat.replace(/ \(.+\)/, '');
+
+      const modeLbl = state.frsMode === 'bmi' ? (isEn() ? ' [BMI Mode]' : ' [Mod BMI]') : '';
+      state.summaryResults.frs = isEn()
+        ? `10-Yr FRS${modeLbl}: ${frsPct !== null ? frsPct.toFixed(1) + '%' : 'Clinical Override'} (${riskCat}; Target LDL ${targetLdl <= 1.8 ? '<=' : '<'}${targetLdl.toFixed(1)} mmol/L${ldlEmr})`
+        : `FRS 10-Thn${modeLbl}: ${frsPct !== null ? frsPct.toFixed(1) + '%' : 'Override Klinikal'} (${riskCat}; Sasaran LDL ${targetLdl <= 1.8 ? '<=' : '<'}${targetLdl.toFixed(1)} mmol/L${ldlEmr})`;
+    }
+
+    // =========================================================================
+    // 3. FATTY LIVER SCORE — FIB-4 INDEX
+    // =========================================================================
+    function calcFIB4() {
+      const age = getNum('sh_age');
+      const ast = getNum('sh_ast');
+      const alt = getNum('sh_alt');
+      const plt = getNum('sh_plt');
+
+      if (!age || !ast || !alt || !plt) {
+        setBoxTone('res_fib4_box', '');
+        document.getElementById('res_fib4_val').textContent = '—';
+        document.getElementById('res_fib4_cat').textContent = t('fib4_empty_cat');
+        document.getElementById('res_fib4_details').textContent = t('fib4_empty_det');
+        document.getElementById('strip_fib4').textContent = '—';
+        document.getElementById('strip_fib4_sub').textContent = t('fib4_strip_empty');
+        delete state.summaryResults.fib4;
+        return;
+      }
+
+      const fib4 = (age * ast) / (plt * Math.sqrt(alt));
+      const lowCutoff = age >= 65 ? 2.0 : 1.30;
+
+      let cat = '';
+      let tone = '';
+      let action = '';
+
+      if (fib4 < lowCutoff) {
+        cat = isEn() ? 'Low Risk of Advanced Fibrosis' : 'Risiko Rendah Fibrosis Lanjut';
+        tone = 'ok';
+        action = isEn()
+          ? 'Continue lifestyle modification, weight management & metabolic control in primary care. Repeat assessment every 1–3 years.'
+          : 'Teruskan pengurusan gaya hidup, kawalan berat badan & faktor metabolik di penjagaan primer. Ulang penilaian setiap 1–3 tahun.';
+      } else if (fib4 <= 2.67) {
+        cat = isEn() ? 'Intermediate / Indeterminate Risk' : 'Risiko Sederhana / Indeterminate';
+        tone = 'warn';
+        action = isEn()
+          ? 'Consider second-line assessment (e.g. FibroScan / liver elastography / hepatobiliary ultrasound) or FMS consultation.'
+          : 'Pertimbangkan ujian penilaian kedua (cth: FibroScan / elastografi hati / USG hepatobiliari) atau rujuk FMS.';
+      } else {
+        cat = isEn() ? 'High Risk of Advanced Fibrosis (F3–F4)' : 'Risiko Tinggi Fibrosis Lanjut (F3–F4)';
+        tone = 'danger';
+        action = isEn()
+          ? 'Refer to Gastroenterology / Hepatology / Internal Medicine Specialist for advanced fibrosis & cirrhosis workup.'
+          : 'Rujuk Pakar Gastroenterologi / Hepatologi / Perubatan untuk penilaian fibrosis lanjut & sirosis.';
+      }
+
+      let extraNote = '';
+      if (age >= 65) {
+        extraNote = isEn()
+          ? `<li><em>Age &ge;65 Adjustment:</em> Lower cut-off of &lt;2.00 applied to reduce false positives in older adults (general adult cut-off &lt;1.30).</li>`
+          : `<li><em>Pelarasan Umur &ge;65 tahun:</em> Ambang bawah &lt;2.00 digunakan untuk mengelakkan positif palsu warga emas (ambang dewasa umum &lt;1.30).</li>`;
+      } else if (age < 35) {
+        extraNote = isEn()
+          ? `<li><em>Note:</em> FIB-4 has lower accuracy in patients under 35 years old; interpret alongside clinical findings.</li>`
+          : `<li><em>Perhatian:</em> Ketepatan FIB-4 lebih rendah bagi pesakit berumur bawah 35 tahun; nilai bersama gambaran klinikal.</li>`;
+      }
+
+      setBoxTone('res_fib4_box', tone);
+      document.getElementById('res_fib4_val').textContent = fib4.toFixed(2);
+      document.getElementById('res_fib4_cat').textContent = cat;
+      document.getElementById('res_fib4_details').innerHTML = `<ul><li><strong>${isEn() ? 'Clinical Recommendation' : 'Saranan Klinikal'}:</strong> ${action}</li>${extraNote}</ul>`;
+
+      document.getElementById('strip_fib4').textContent = fib4.toFixed(2);
+      document.getElementById('strip_fib4_sub').textContent = cat.replace(' Fibrosis Lanjut', '').replace(' of Advanced Fibrosis', '');
+
+      state.summaryResults.fib4 = `FIB-4: ${fib4.toFixed(2)} (${cat})`;
+    }
+
+    // =========================================================================
+    // 4. APRI SCORE
+    // =========================================================================
+    function calcAPRI() {
+      const ast = getNum('sh_ast');
+      const uln = getNum('sh_uln');
+      const plt = getNum('sh_plt');
+
+      if (!ast || !uln || !plt) {
+        setBoxTone('res_apri_box', '');
+        document.getElementById('res_apri_val').textContent = '—';
+        document.getElementById('res_apri_cat').textContent = t('apri_empty_cat');
+        document.getElementById('res_apri_details').textContent = t('apri_empty_det');
+        document.getElementById('strip_apri').textContent = '—';
+        document.getElementById('strip_apri_sub').textContent = t('apri_strip_empty');
+        delete state.summaryResults.apri;
+        return;
+      }
+
+      const apri = ((ast / uln) / plt) * 100;
+      let cat = '';
+      let tone = '';
+      let advice = '';
+
+      if (apri < 0.50) {
+        cat = isEn() ? 'Low Likelihood of Significant Fibrosis (< 0.50)' : 'Risiko Rendah Fibrosis Signifikan (< 0.50)';
+        tone = 'ok';
+        advice = isEn()
+          ? 'High negative predictive value to rule out significant fibrosis / cirrhosis. Monitor periodically.'
+          : 'Nilai ramalan negatif tinggi untuk menolak fibrosis signifikan / sirosis. Pantau secara berkala.';
+      } else if (apri < 1.00) {
+        cat = isEn() ? 'Indeterminate / Moderate (0.50 – 0.99)' : 'Sederhana / Indeterminate (0.50 – 0.99)';
+        tone = 'warn';
+        advice = isEn()
+          ? 'Significant fibrosis cannot be fully excluded. Consider liver elastography (FibroScan) or hepatobiliary ultrasound.'
+          : 'Fibrosis signifikan tidak dapat ditolak sepenuhnya. Pertimbangkan penilaian elastografi (FibroScan) atau USG hati.';
+      } else if (apri < 1.50) {
+        cat = isEn() ? 'Elevated — Cirrhosis Screening Threshold (1.00 – 1.49)' : 'Meningkat — Ambang Saringan Sirosis (1.00 – 1.49)';
+        tone = 'orange';
+        advice = isEn()
+          ? 'Exceeds sensitive cirrhosis screening threshold (&ge;1.0). Further workup recommended (USG HBS / FibroScan / FMS).'
+          : 'Melepasi ambang sensitif saringan sirosis (&ge;1.0). Disyorkan penilaian lanjut (USG hepatobiliari / FibroScan / FMS).';
+      } else if (apri < 2.00) {
+        cat = isEn() ? 'High Likelihood of Significant Fibrosis (1.50 – 1.99)' : 'Tinggi untuk Fibrosis Signifikan (1.50 – 1.99)';
+        tone = 'orange';
+        advice = isEn()
+          ? 'Score &gt;1.50 strongly suggests significant liver fibrosis. Refer for further evaluation.'
+          : 'Skor &gt;1.50 menyokong kemungkinan tinggi fibrosis hati signifikan. Rujuk untuk penilaian lanjut.';
+      } else {
+        cat = isEn() ? 'Very High / Probable Cirrhosis (≥ 2.00)' : 'Sangat Tinggi / Kemungkinan Sirosis (≥ 2.00)';
+        tone = 'danger';
+        advice = isEn()
+          ? 'Score &ge;2.00 has high specificity for liver cirrhosis. Perform liver ultrasound & refer to Medical / Gastroenterology Specialist.'
+          : 'Skor &ge;2.00 mempunyai spesifisiti tinggi untuk sirosis hati. Rujuk Pakar Perubatan / Gastroenterologi & lakukan USG hati.';
+      }
+
+      setBoxTone('res_apri_box', tone);
+      document.getElementById('res_apri_val').textContent = apri.toFixed(2);
+      document.getElementById('res_apri_cat').textContent = cat;
+      document.getElementById('res_apri_details').innerHTML = isEn()
+        ? `<ul><li>Calculated using AST ULN = <strong>${uln} U/L</strong>.</li><li><strong>Recommendation:</strong> ${advice}</li></ul>`
+        : `<ul><li>Dikira menggunakan AST ULN = <strong>${uln} U/L</strong>.</li><li><strong>Saranan:</strong> ${advice}</li></ul>`;
+
+      document.getElementById('strip_apri').textContent = apri.toFixed(2);
+      document.getElementById('strip_apri_sub').textContent = apri < 0.5
+        ? (isEn() ? 'Low Risk' : 'Risiko Rendah')
+        : (apri >= 2.0 ? (isEn() ? 'Cirrhosis Risk' : 'Risiko Sirosis') : (isEn() ? 'Monitor / Workup' : 'Perlu Pantau'));
+
+      state.summaryResults.apri = `APRI: ${apri.toFixed(2)} [AST ULN ${uln}] (${cat})`;
+    }
+
+    // =========================================================================
+    // 5. FAGERSTROM (FTND)
+    // =========================================================================
+    function renderFtndQuestions() {
+      const wrap = document.getElementById('ftnd_questions');
+      const lang = state.lang;
+      wrap.innerHTML = FTND_ITEMS.map((item, qIdx) => {
+        const selectedVal = state.ftndAnswers[qIdx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const isSel = selectedVal !== null && selectedVal === opt.val;
+          return `
+            <label class="q-opt${isSel ? ' selected' : ''}" id="ftnd_lbl_${qIdx}_${oIdx}">
+              <input type="radio" name="ftnd_q_${qIdx}" value="${opt.val}" ${isSel ? 'checked' : ''} onchange="selectFtnd(${qIdx}, ${oIdx}, ${opt.val})" />
+              <span>${opt[lang]}</span>
+              <span class="score-pill">${opt.val}</span>
+            </label>
+          `;
+        }).join('');
+        return `<div class="q-item"><div class="q-title">${item.q[lang]}</div><div class="q-options">${optsHtml}</div></div>`;
+      }).join('');
+    }
+
+    function selectFtnd(qIdx, oIdx, val) {
+      state.ftndAnswers[qIdx] = val;
+      FTND_ITEMS[qIdx].opts.forEach((_, idx) => {
+        const lbl = document.getElementById(`ftnd_lbl_${qIdx}_${idx}`);
+        if (lbl) lbl.classList.toggle('selected', idx === oIdx);
+      });
+      calcFTND();
+    }
+
+    function clearFtnd() {
+      state.ftndAnswers = [null, null, null, null, null, null];
+      renderFtndQuestions();
+      calcFTND();
+    }
+
+    function calcFTND() {
+      const answeredCount = state.ftndAnswers.filter(v => v !== null).length;
+      if (answeredCount === 0) {
+        setBoxTone('res_ftnd_box', '');
+        document.getElementById('res_ftnd_val').textContent = isEn() ? 'Incomplete' : 'Belum lengkap';
+        document.getElementById('res_ftnd_cat').textContent = isEn() ? 'Answer the 6 questions' : 'Jawab 6 soalan di sebelah';
+        document.getElementById('res_ftnd_details').textContent = isEn()
+          ? 'Determines nicotine dependence level and guides Nicotine Replacement Therapy (NRT) dosing at Quit Smoking Clinic (KBM).'
+          : 'Membantu menentukan tahap ketagihan nikotin dan pemilihan dos Terapi Penggantian Nikotin (NRT) di KBM.';
+        document.getElementById('strip_ftnd').textContent = isEn() ? 'Not filled' : 'Belum isi';
+        document.getElementById('strip_ftnd_sub').textContent = isEn() ? 'KBM Screening (0–10)' : 'Saringan KBM (0–10)';
+        delete state.summaryResults.ftnd;
+        return;
+      }
+
+      const total = state.ftndAnswers.reduce((acc, v) => acc + (v || 0), 0);
+      const incomplete = answeredCount < 6;
+
+      let cat = '';
+      let kbmGroup = '';
+      let tone = '';
+      let nrtPlan = '';
+
+      if (isEn()) {
+        kbmGroup = total <= 3 ? 'Low (0–3)' : (total <= 5 ? 'Moderate (4–5)' : 'High (6–10)');
+        if (total <= 2) {
+          cat = 'Very Low Dependence';
+          tone = 'ok';
+          nrtPlan = 'Behavioural counselling (5A/5R). NRT pharmacotherapy optional unless withdrawal cravings occur.';
+        } else if (total <= 4) {
+          cat = 'Low Dependence';
+          tone = 'warn';
+          nrtPlan = 'Behavioural counselling + consider single NRT agent (e.g. Nicotine Gum 2mg or appropriate Nicotine Patch).';
+        } else if (total === 5) {
+          cat = 'Moderate Dependence';
+          tone = 'warn';
+          nrtPlan = 'Behavioural counselling + NRT recommended (Nicotine Patch or Nicotine Gum 2mg / 4mg based on time to first cigarette).';
+        } else if (total <= 7) {
+          cat = 'High Dependence';
+          tone = 'orange';
+          nrtPlan = 'Intensive counselling + pharmacotherapy recommended (Full-dose Nicotine Patch + 4mg Gum for breakthrough cravings, or Varenicline).';
+        } else {
+          cat = 'Very High Dependence';
+          tone = 'danger';
+          nrtPlan = 'Intensive counselling + combination NRT (Patch + 4mg Gum) or Varenicline with close KBM follow-up.';
+        }
+      } else {
+        kbmGroup = total <= 3 ? 'Rendah (0–3)' : (total <= 5 ? 'Sederhana (4–5)' : 'Tinggi (6–10)');
+        if (total <= 2) {
+          cat = 'Kebergantungan Sangat Rendah';
+          tone = 'ok';
+          nrtPlan = 'Kaunseling tingkah laku KBM (5A/5R). Farmakoterapi NRT tidak wajib tetapi boleh dipertimbangkan jika ada gejala gian.';
+        } else if (total <= 4) {
+          cat = 'Kebergantungan Rendah';
+          tone = 'warn';
+          nrtPlan = 'Kaunseling tingkah laku + pertimbangkan NRT tunggal (cth: Nicotine Gum 2mg atau Nicotine Patch dos sesuai).';
+        } else if (total === 5) {
+          cat = 'Kebergantungan Sederhana';
+          tone = 'warn';
+          nrtPlan = 'Kaunseling tingkah laku + NRT disyorkan (Nicotine Patch atau Nicotine Gum 2mg / 4mg mengikut masa rokok pertama).';
+        } else if (total <= 7) {
+          cat = 'Kebergantungan Tinggi';
+          tone = 'orange';
+          nrtPlan = 'Kaunseling intensif + farmakoterapi disyorkan (Nicotine Patch dos penuh + Gum 4mg untuk breakthrough craving, atau Varenicline).';
+        } else {
+          cat = 'Kebergantungan Sangat Tinggi';
+          tone = 'danger';
+          nrtPlan = 'Kaunseling intensif + terapi kombinasi NRT (Patch + Gum 4mg) atau Varenicline serta janji temu susulan rapat KBM.';
+        }
+      }
+
+      let gumHint = '';
+      if (state.ftndAnswers[0] !== null) {
+        if (isEn()) {
+          gumHint = state.ftndAnswers[0] >= 2
+            ? '<li><em>Gum Dosing Guide:</em> First cigarette &le;30 mins after waking supports <strong>Nicotine Gum 4mg</strong> (if gum formulation is chosen).</li>'
+            : '<li><em>Gum Dosing Guide:</em> First cigarette &gt;30 mins after waking is suitable to start on <strong>Nicotine Gum 2mg</strong>.</li>';
+        } else {
+          gumHint = state.ftndAnswers[0] >= 2
+            ? '<li><em>Panduan Dos Gum:</em> Rokok pertama &le;30 minit selepas bangun tidur menyokong penggunaan <strong>Nicotine Gum 4mg</strong> (jika memilih sediaan gum).</li>'
+            : '<li><em>Panduan Dos Gum:</em> Rokok pertama &gt;30 minit selepas bangun tidur sesuai dimulakan dengan <strong>Nicotine Gum 2mg</strong>.</li>';
+        }
+      }
+
+      setBoxTone('res_ftnd_box', incomplete ? 'info' : tone);
+      document.getElementById('res_ftnd_val').textContent = `${total} / 10` + (incomplete ? ` (${answeredCount}/6 ${isEn() ? 'answered' : 'dijawab'})` : '');
+      document.getElementById('res_ftnd_cat').textContent = incomplete
+        ? (isEn() ? `In progress — Current: ${cat}` : `Sedang diisi — Semasa: ${cat}`)
+        : cat;
+      document.getElementById('res_ftnd_details').innerHTML = isEn()
+        ? `<ul><li><strong>MOH KBM Form Classification (3-Tier):</strong> ${kbmGroup}</li><li><strong>Suggested Plan:</strong> ${nrtPlan}</li>${gumHint}</ul>`
+        : `<ul><li><strong>Klasifikasi Borang KBM KKM (3 Tahap):</strong> ${kbmGroup}</li><li><strong>Cadangan Intervensi:</strong> ${nrtPlan}</li>${gumHint}</ul>`;
+
+      document.getElementById('strip_ftnd').textContent = `${total}/10` + (incomplete ? '*' : '');
+      document.getElementById('strip_ftnd_sub').textContent = incomplete
+        ? `${answeredCount}/6 ${isEn() ? 'items' : 'soalan'}`
+        : cat.replace('Kebergantungan ', '').replace(' Dependence', '');
+
+      if (!incomplete) {
+        state.summaryResults.ftnd = `Fagerström (FTND): ${total}/10 (${cat}; KBM: ${kbmGroup})`;
+      } else {
+        delete state.summaryResults.ftnd;
+      }
+    }
+
+    // =========================================================================
+    // 6. STANDARD DRINK ALCOHOL CALCULATOR (1 SD = 10g PURE ALCOHOL)
+    // =========================================================================
+    function renderDrinkPresets() {
+      const wrap = document.getElementById('drink_presets');
+      const lang = state.lang;
+      wrap.innerHTML = DRINK_PRESETS.map(p => {
+        const sd = (p.vol * (p.abv / 100) * 0.789) / 10;
+        const qty = state.drinkCounts[p.id] || 0;
+        return `
+          <div class="preset-card">
+            <div>
+              <div class="preset-name">${p[lang]}</div>
+              <div class="preset-meta">${p.vol} ml @ ${p.abv}% ABV &approx; <strong>${sd.toFixed(2)} SD</strong></div>
+            </div>
+            <div class="qty-ctrl">
+              <button type="button" class="qty-btn" onclick="changeDrinkQty('${p.id}', -1)" aria-label="Minus">&minus;</button>
+              <span class="qty-val" id="dqty_${p.id}">${qty}</span>
+              <button type="button" class="qty-btn" onclick="changeDrinkQty('${p.id}', 1)" aria-label="Plus">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function changeDrinkQty(id, delta) {
+      state.drinkCounts[id] = Math.max(0, (state.drinkCounts[id] || 0) + delta);
+      document.getElementById('dqty_' + id).textContent = state.drinkCounts[id];
+      calcDrinks();
+    }
+
+    function resetDrinks() {
+      DRINK_PRESETS.forEach(p => {
+        state.drinkCounts[p.id] = 0;
+        const el = document.getElementById('dqty_' + p.id);
+        if (el) el.textContent = '0';
+      });
+      document.getElementById('cust_vol').value = '';
+      document.getElementById('cust_abv').value = '';
+      document.getElementById('cust_qty').value = '1';
+      calcDrinks();
+    }
+
+    function calcDrinks() {
+      const lang = state.lang;
+      let totalGrams = 0;
+      let itemsDesc = [];
+
+      DRINK_PRESETS.forEach(p => {
+        const q = state.drinkCounts[p.id] || 0;
+        if (q > 0) {
+          const g = q * p.vol * (p.abv / 100) * 0.789;
+          totalGrams += g;
+          itemsDesc.push(`${q}x ${p[lang]}`);
+        }
+      });
+
+      const cVol = getNum('cust_vol');
+      const cAbv = getNum('cust_abv');
+      const cQtyEl = document.getElementById('cust_qty');
+      const cQty = cQtyEl && cQtyEl.value !== '' ? parseFloat(cQtyEl.value) : 0;
+
+      if (cVol && cAbv && cQty > 0) {
+        const g = cQty * cVol * (cAbv / 100) * 0.789;
+        totalGrams += g;
+        itemsDesc.push(`${cQty}x ${cVol}ml @ ${cAbv}%`);
+      }
+
+      const totalSD = totalGrams / 10.0;
+      const dailyLimit = state.sex === 'M' ? 2 : 1;
+
+      let tone = 'info';
+      if (totalSD >= 6) {
+        tone = 'danger';
+      } else if (totalSD > dailyLimit) {
+        tone = 'warn';
+      } else if (totalSD > 0) {
+        tone = 'ok';
+      }
+
+      setBoxTone('res_drink_box', tone);
+      document.getElementById('res_drink_val').textContent = `${totalSD.toFixed(1)} Standard Drink`;
+      document.getElementById('res_drink_grams').textContent = isEn()
+        ? `${totalGrams.toFixed(1)} g pure alcohol`
+        : `${totalGrams.toFixed(1)} g alkohol tulen`;
+
+      let extra = '';
+      if (totalSD > 0) {
+        if (isEn()) {
+          const bingeMsg = totalSD >= 6
+            ? `<li><strong>Binge Drinking Alert:</strong> Reaches &ge;6 Standard Drinks in a single session (relevant to AUDIT-10 Question 3).</li>`
+            : '';
+          const limitMsg = totalSD > dailyLimit
+            ? `<li>Exceeds MOH daily low-risk limit for ${state.sex === 'M' ? 'Men (&le;2 SD/day)' : 'Women (&le;1 SD/day)'}.</li>`
+            : `<li>Within daily low-risk limit (${state.sex === 'M' ? 'Men &le;2 SD' : 'Women &le;1 SD'}).</li>`;
+          extra = `<ul><li><strong>Drinks counted:</strong> ${itemsDesc.join(', ')}</li>${limitMsg}${bingeMsg}</ul>`;
+          state.summaryResults.drink = `Alcohol Intake: ${totalSD.toFixed(1)} Standard Drinks (${totalGrams.toFixed(1)}g pure alcohol — ${itemsDesc.join(', ')})`;
+        } else {
+          const bingeMsg = totalSD >= 6
+            ? `<li><strong>Amaran Binge Drinking:</strong> Melepasi &ge;6 Standard Drink dalam satu sesi (berkaitan Soalan 3 AUDIT-10).</li>`
+            : '';
+          const limitMsg = totalSD > dailyLimit
+            ? `<li>Melebihi had risiko rendah harian KKM untuk ${state.sex === 'M' ? 'Lelaki (&le;2 SD/hari)' : 'Perempuan (&le;1 SD/hari)'}.</li>`
+            : `<li>Dalam had risiko rendah harian (${state.sex === 'M' ? 'Lelaki &le;2 SD' : 'Perempuan &le;1 SD'}).</li>`;
+          extra = `<ul><li><strong>Minuman dikira:</strong> ${itemsDesc.join(', ')}</li>${limitMsg}${bingeMsg}</ul>`;
+          state.summaryResults.drink = `Kiraan Alkohol: ${totalSD.toFixed(1)} Standard Drink (${totalGrams.toFixed(1)}g alkohol tulen — ${itemsDesc.join(', ')})`;
+        }
+      } else {
+        extra = isEn()
+          ? `<ul><li>MOH daily low-risk limit: <strong>Men &le; 2 SD/day</strong>, <strong>Women &le; 1 SD/day</strong>.</li><li>Consuming <strong>&ge; 6 SD on one occasion</strong> is classified as <em>binge drinking</em> (AUDIT-10 Question 3).</li></ul>`
+          : `<ul><li>Had risiko rendah harian KKM: <strong>Lelaki &le; 2 SD/hari</strong>, <strong>Perempuan &le; 1 SD/hari</strong>.</li><li>Pengambilan <strong>&ge; 6 SD pada satu masa</strong> dikategorikan sebagai <em>binge drinking</em> (Soalan 3 AUDIT-10).</li></ul>`;
+        delete state.summaryResults.drink;
+      }
+      document.getElementById('res_drink_details').innerHTML = extra;
+
+      document.getElementById('strip_drink').textContent = `${totalSD.toFixed(1)} SD`;
+      document.getElementById('strip_drink_sub').textContent = totalSD > 0
+        ? (isEn() ? `${totalGrams.toFixed(0)}g pure alcohol` : `${totalGrams.toFixed(0)}g alkohol tulen`)
+        : (isEn() ? '1 SD = 10g alcohol' : '1 SD = 10g alkohol');
+
+      state.currentTotalSD = totalSD;
+    }
+
+    function applyStdDrinkToAudit() {
+      const sd = state.currentTotalSD || 0;
+      if (sd <= 0) {
+        showToast(isEn() ? 'Please select or enter a drink first' : 'Sila pilih atau isi minuman dahulu');
+        return;
+      }
+      const rounded = Math.round(sd);
+      let optIdx = 0;
+      if (rounded <= 2) optIdx = 0;
+      else if (rounded <= 4) optIdx = 1;
+      else if (rounded <= 6) optIdx = 2;
+      else if (rounded <= 9) optIdx = 3;
+      else optIdx = 4;
+
+      const val = AUDIT_ITEMS[1].opts[optIdx].val;
+      const radio = document.querySelector(`input[name="audit_q_1"][data-oidx="${optIdx}"]`);
+      if (radio) radio.checked = true;
+      selectAudit(1, optIdx, val);
+      switchTab('audit');
+      showToast(isEn()
+        ? `Applied ${sd.toFixed(1)} SD to AUDIT-10 Question 2`
+        : `Dimasukkan ${sd.toFixed(1)} SD ke Soalan 2 AUDIT-10`);
+    }
+
+    // =========================================================================
+    // 7. AUDIT-10 (ZON KKM MALAYSIA & WHO)
+    // =========================================================================
+    function renderAuditQuestions() {
+      const wrap = document.getElementById('audit_questions');
+      const lang = state.lang;
+      wrap.innerHTML = AUDIT_ITEMS.map((item, qIdx) => {
+        const selectedVal = state.auditAnswers[qIdx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const isSel = selectedVal !== null && selectedVal === opt.val;
+          return `
+            <label class="q-opt${isSel ? ' selected' : ''}" id="audit_lbl_${qIdx}_${oIdx}">
+              <input type="radio" name="audit_q_${qIdx}" data-oidx="${oIdx}" value="${opt.val}" ${isSel ? 'checked' : ''} onchange="selectAudit(${qIdx}, ${oIdx}, ${opt.val})" />
+              <span>${opt[lang]}</span>
+              <span class="score-pill">${opt.val}</span>
+            </label>
+          `;
+        }).join('');
+        return `<div class="q-item"><div class="q-title">${item.q[lang]}</div><div class="q-options">${optsHtml}</div></div>`;
+      }).join('');
+    }
+
+    function updateAuditScaleHeaders() {
+      const scaleLbl = state.auditScale === 'KKM' ? (isEn() ? 'MOH' : 'KKM') : 'WHO';
+      document.getElementById('res_audit_scale_lbl').textContent = isEn()
+        ? `AUDIT-10 Score (0 – 40) • ${scaleLbl} Standard`
+        : `Skor AUDIT-10 (0 – 40) • Piawaian ${scaleLbl}`;
+      document.getElementById('th_audit_range').textContent = isEn() ? `${scaleLbl} Score` : `Skor ${scaleLbl}`;
+      document.getElementById('td_z2_range').textContent = state.auditScale === 'KKM' ? '8 – 12' : '8 – 15';
+      document.getElementById('td_z3_range').textContent = state.auditScale === 'KKM' ? '13 – 19' : '16 – 19';
+    }
+
+    function setAuditScale(scale) {
+      state.auditScale = scale;
+      document.getElementById('audit_scale_kkm').classList.toggle('active', scale === 'KKM');
+      document.getElementById('audit_scale_who').classList.toggle('active', scale === 'WHO');
+      updateAuditScaleHeaders();
+      calcAUDIT();
+    }
+
+    function selectAudit(qIdx, oIdx, val) {
+      state.auditAnswers[qIdx] = val;
+      AUDIT_ITEMS[qIdx].opts.forEach((_, idx) => {
+        const lbl = document.getElementById(`audit_lbl_${qIdx}_${idx}`);
+        if (lbl) lbl.classList.toggle('selected', idx === oIdx);
+      });
+      calcAUDIT();
+    }
+
+    function quickNonDrinkerAudit() {
+      AUDIT_ITEMS.forEach((item, qIdx) => {
+        const radio = document.querySelector(`input[name="audit_q_${qIdx}"][data-oidx="0"]`);
+        if (radio) radio.checked = true;
+        state.auditAnswers[qIdx] = item.opts[0].val;
+        item.opts.forEach((_, idx) => {
+          const lbl = document.getElementById(`audit_lbl_${qIdx}_${idx}`);
+          if (lbl) lbl.classList.toggle('selected', idx === 0);
+        });
+      });
+      calcAUDIT();
+      showToast(isEn()
+        ? 'Score 0 (Zone 1) set for non-drinker'
+        : 'Skor 0 (Zon 1) ditetapkan untuk pesakit tidak minum alkohol');
+    }
+
+    function clearAudit() {
+      state.auditAnswers = [null, null, null, null, null, null, null, null, null, null];
+      renderAuditQuestions();
+      calcAUDIT();
+    }
+
+    function calcAUDIT() {
+      const answeredCount = state.auditAnswers.filter(v => v !== null).length;
+      const scaleName = state.auditScale === 'KKM' ? (isEn() ? 'MOH' : 'KKM') : 'WHO';
+
+      if (answeredCount === 0) {
+        setBoxTone('res_audit_box', '');
+        document.getElementById('res_audit_val').textContent = isEn() ? 'Incomplete' : 'Belum lengkap';
+        document.getElementById('res_audit_cat').textContent = isEn() ? 'Answer the 10 screening questions' : 'Jawab 10 soalan saringan';
+        document.getElementById('res_audit_details').textContent = isEn()
+          ? 'If Question 1 is "Never (0)", click the quick button below to set total score to 0 (Zone 1).'
+          : 'Jika Soalan 1 dijawab "Tidak pernah (0)", anda boleh klik butang pantas di bawah untuk melengkapkan skor 0 (Zon 1).';
+        document.getElementById('strip_audit').textContent = isEn() ? 'Not filled' : 'Belum isi';
+        document.getElementById('strip_audit_sub').textContent = isEn() ? 'MOH Alcohol Zone' : 'Zon Alkohol KKM';
+        delete state.summaryResults.audit;
+        return;
+      }
+
+      const total = state.auditAnswers.reduce((acc, v) => acc + (v || 0), 0);
+      const incomplete = answeredCount < 10;
+      const z2Max = state.auditScale === 'KKM' ? 12 : 15;
+
+      let zone = '';
+      let risk = '';
+      let action = '';
+      let tone = '';
+
+      if (isEn()) {
+        if (total <= 7) {
+          zone = 'Zone 1';
+          risk = 'Low Risk';
+          action = 'Alcohol Health Education & encourage healthy lifestyle.';
+          tone = 'ok';
+        } else if (total <= z2Max) {
+          zone = 'Zone 2';
+          risk = 'Hazardous Use';
+          action = 'Simple Advice & Health Education to reduce alcohol consumption.';
+          tone = 'warn';
+        } else if (total <= 19) {
+          zone = 'Zone 3';
+          risk = 'Harmful Use';
+          action = 'Brief Intervention / Brief Counselling & scheduled follow-up monitoring.';
+          tone = 'orange';
+        } else {
+          zone = 'Zone 4';
+          risk = 'Probable Alcohol Dependence';
+          action = 'Refer to Medical Officer / Family Medicine Specialist (FMS) / Psychiatry for diagnostic evaluation & management.';
+          tone = 'danger';
+        }
+      } else {
+        if (total <= 7) {
+          zone = 'Zon 1';
+          risk = 'Risiko Rendah (Low Risk)';
+          action = 'Pendidikan Kesihatan Alkohol & galakkan pengekalan gaya hidup sihat.';
+          tone = 'ok';
+        } else if (total <= z2Max) {
+          zone = 'Zon 2';
+          risk = 'Minuman Berisiko (Hazardous Use)';
+          action = 'Nasihat Ringkas (Simple Advice) & Pendidikan Kesihatan untuk mengurangkan pengambilan alkohol.';
+          tone = 'warn';
+        } else if (total <= 19) {
+          zone = 'Zon 3';
+          risk = 'Minuman Memudaratkan (Harmful Use)';
+          action = 'Intervensi Ringkas (Brief Intervention / Kaunseling Ringkas) serta pemantauan susulan berkala.';
+          tone = 'orange';
+        } else {
+          zone = 'Zon 4';
+          risk = 'Kemungkinan Kebergantungan Alkohol (Dependence)';
+          action = 'Rujukan kepada Pegawai Perubatan / Pakar Perubatan Keluarga (FMS) / Psikiatri untuk penilaian diagnostik lanjut & rawatan.';
+          tone = 'danger';
+        }
+      }
+
+      const domConsumption = (state.auditAnswers[0] || 0) + (state.auditAnswers[1] || 0) + (state.auditAnswers[2] || 0);
+      const domDependence = (state.auditAnswers[3] || 0) + (state.auditAnswers[4] || 0) + (state.auditAnswers[5] || 0);
+      const domHarm = (state.auditAnswers[6] || 0) + (state.auditAnswers[7] || 0) + (state.auditAnswers[8] || 0) + (state.auditAnswers[9] || 0);
+
+      setBoxTone('res_audit_box', incomplete ? 'info' : tone);
+      document.getElementById('res_audit_val').textContent = `${total} / 40` + (incomplete ? ` (${answeredCount}/10)` : '');
+      document.getElementById('res_audit_cat').textContent = `${zone} (${scaleName}): ${risk}`;
+      document.getElementById('res_audit_details').innerHTML = isEn()
+        ? `<ul><li><strong>Follow-up Action:</strong> ${action}</li><li><strong>Domain Breakdown:</strong> Consumption (Q1–Q3): ${domConsumption}/12 | Dependence (Q4–Q6): ${domDependence}/12 | Harm (Q7–Q10): ${domHarm}/16</li></ul>`
+        : `<ul><li><strong>Tindakan Susulan:</strong> ${action}</li><li><strong>Pecahan Domain:</strong> Pengambilan (S1–S3): ${domConsumption}/12 | Kebergantungan (S4–S6): ${domDependence}/12 | Kemudaratan (S7–S10): ${domHarm}/16</li></ul>`;
+
+      document.getElementById('strip_audit').textContent = `${total}/40 (${zone})`;
+      document.getElementById('strip_audit_sub').textContent = incomplete
+        ? `${answeredCount}/10 ${isEn() ? 'answered' : 'dijawab'}`
+        : risk.replace(/ \(.+\)/, '');
+
+      if (!incomplete) {
+        state.summaryResults.audit = isEn()
+          ? `AUDIT-10: ${total}/40 — ${zone} ${scaleName} (${risk}; Action: ${action.split('&')[0].trim()})`
+          : `AUDIT-10: ${total}/40 — ${zone} ${scaleName} (${risk}; Tindakan: ${action.split('&')[0].trim()})`;
+      } else {
+        delete state.summaryResults.audit;
+      }
+    }
+
+    // =========================================================================
+    // CLINICAL SUMMARY (EMR / TPC-OHCIS) & FULL RESET
+    // =========================================================================
+    function buildClinicalSummaryText() {
+      const lines = [];
+      const age = getNum('sh_age');
+      const now = new Date();
+      const dateStr = now.toLocaleDateString(isEn() ? 'en-GB' : 'ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+      if (isEn()) {
+        const sexLbl = state.sex === 'M' ? 'Male' : 'Female';
+        let header = `[NCD CLINICAL SCREENING SUMMARY - PKD BAGAN DATUK (${dateStr})]`;
+        if (age) header += `\nPatient: ${sexLbl}, ${age} years old`;
+        lines.push(header);
+      } else {
+        const sexLbl = state.sex === 'M' ? 'Lelaki' : 'Perempuan';
+        let header = `[RINGKASAN SARINGAN NCD - PKD BAGAN DATUK (${dateStr})]`;
+        if (age) header += `\nPesakit: ${sexLbl}, ${age} tahun`;
+        lines.push(header);
+      }
+
+      const order = ['bmi', 'frs', 'fib4', 'apri', 'ftnd', 'drink', 'audit'];
+      let count = 0;
+      order.forEach(k => {
+        if (state.summaryResults[k]) {
+          count++;
+          lines.push(`- ${state.summaryResults[k]}`);
+        }
+      });
+
+      if (count === 0) {
+        lines.push(isEn() ? '- No complete calculator scores entered yet.' : '- Tiada skor lengkap diisi lagi.');
+      }
+      return lines.join('\n');
+    }
+
+    function openSummaryModal() {
+      document.getElementById('emrText').value = buildClinicalSummaryText();
+      document.getElementById('summaryModal').classList.add('open');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.remove('open');
+    }
+
+    function copyEmrText() {
+      const ta = document.getElementById('emrText');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      const msg = isEn() ? 'Clinical note copied to clipboard!' : 'Nota klinikal disalin ke papan klip!';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(() => {
+          showToast(msg);
+          closeSummaryModal();
+        }).catch(() => {
+          document.execCommand('copy');
+          showToast(msg);
+          closeSummaryModal();
+        });
+      } else {
+        document.execCommand('copy');
+        showToast(msg);
+        closeSummaryModal();
+      }
+    }
+
+    function resetAllPatientData() {
+      const idsToClear = [
+        'sh_age', 'sh_weight', 'sh_height', 'sh_ast', 'sh_alt', 'sh_plt',
+        'bmi_weight', 'bmi_height', 'bmi_waist',
+        'frs_sbp', 'frs_tc', 'frs_hdl', 'frs_ldl',
+        'fib4_age', 'fib4_ast', 'fib4_alt', 'fib4_plt',
+        'apri_ast', 'apri_plt'
+      ];
+      idsToClear.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+
+      document.getElementById('frs_ov_vhr').checked = false;
+      document.getElementById('frs_ov_hr').checked = false;
+      setSex('M');
+      setFrsToggle('bpTx', false);
+      setFrsToggle('smoker', false);
+      setFrsToggle('dm', false);
+      clearFtnd();
+      resetDrinks();
+      clearAudit();
+      state.summaryResults = {};
+      recalcAll();
+      showToast(isEn() ? 'All patient inputs have been cleared' : 'Semua data pesakit telah dikosongkan');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+
+    // =========================================================================
+    // PWA OFFLINE & WEB SHARE SUPPORT
+    // =========================================================================
+    let deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    function installPwaApp() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      deferredPwaPrompt.userChoice.then(() => {
+        deferredPwaPrompt = null;
+        const btn = document.getElementById('btnInstallPwa');
+        if (btn) btn.style.display = 'none';
+      });
+    }
+
+    function shareWebLink() {
+      const url = window.location.href;
+      if (url.startsWith('file:')) {
+        showToast(isEn()
+          ? 'Upload to Netlify / Cloudflare Pages first to get a shareable web link!'
+          : 'Muat naik ke Netlify / Cloudflare Pages dahulu untuk dapatkan link web!');
+        return;
+      }
+      const shareData = {
+        title: 'Kalkulator NCD PKD Bagan Datuk',
+        text: isEn()
+          ? 'Kalkulator NCD PKD Bagan Datuk (7 MOH Clinical Calculators):'
+          : 'Kalkulator NCD PKD Bagan Datuk (7 Modul Saringan KKM):',
+        url: url
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast(isEn() ? 'Web link copied to clipboard!' : 'Link web berjaya disalin!');
+        });
+      }
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
